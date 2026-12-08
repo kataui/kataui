@@ -1,0 +1,139 @@
+/*
+  Kata UI colors, in three layers:
+  1. Primitive: named colors and their scales. No purpose yet.
+  2. Semantic: named by purpose. The same in light and dark mode.
+  3. Theme: what components use. Changes with light and dark mode.
+
+  To change the neutral colors in your app, override the neutral bases on :root
+  in your own CSS. Leave washi and sumi as they are.
+    --color-neutral-warm: oklch(0.96 0.01 60);   recolors the whole warm scale
+    --color-neutral-cool: oklch(0.42 0.01 250);  recolors the whole cool scale
+    --color-neutral: oklch(0.5 0.01 250);        one neutral for both scales
+
+  The comment after each primitive color is its default value as OKLCH · HSL · hex.
+  scripts/colors.ts writes them: run `npm run colors` after changing a color.
+*/
+
+:root {
+  /* ---------- 1. Primitive ---------- */
+
+  /* Named colors: Kata UI's own. Don't override these; override the neutral bases below.
+     Always OKLCH: some browsers drop the hue of very low-chroma colors
+     when converting from HSL or hex, which draws them pink. */
+
+  /* washi: warm paper.
+     From hsl(40 12% 96%), with its lightness moved to the nearest step (96). */
+  --color-washi: oklch(0.96 0.0023 85); /* oklch(0.96 0.0023 85) · hsl(40 8.6% 94.6%) · #F2F2F0 */
+  /* sumi: cool ink.
+     From hsl(190 2% 30%), whose lightness already sits on step 42. */
+  --color-sumi: oklch(0.42 0.0034 211); /* oklch(0.42 0.0034 211) · hsl(190 2.0% 30.0%) · #4B4E4E */
+
+  /* Neutral bases. Each scale below is built from one of these.
+     Set --color-neutral (on :root) to use one neutral for everything.
+     Left unset, warm uses washi and cool uses sumi.
+     Setting --color-neutral-warm or --color-neutral-cool directly wins over --color-neutral. */
+  --color-neutral-warm: var(--color-neutral, var(--color-washi)); /* oklch(0.96 0.0023 85) · hsl(40 8.6% 94.6%) · #F2F2F0 */
+  --color-neutral-cool: var(--color-neutral, var(--color-sumi)); /* oklch(0.42 0.0034 211) · hsl(190 2.0% 30.0%) · #4B4E4E */
+
+  /* Scales. The step number is the OKLCH lightness × 100: lower is darker.
+     Each step keeps its base's chroma and hue. */
+  --color-neutral-warm-99: oklch(from var(--color-neutral-warm) 0.99 c h); /* oklch(0.99 0.0023 85) · hsl(40 31.5% 98.5%) · #FCFCFA */
+  --color-neutral-warm-96: oklch(from var(--color-neutral-warm) 0.96 c h); /* oklch(0.96 0.0023 85) · hsl(40 8.6% 94.6%) · #F2F2F0 */
+  --color-neutral-warm-92: oklch(from var(--color-neutral-warm) 0.92 c h); /* oklch(0.92 0.0023 85) · hsl(40 4.4% 89.4%) · #E5E4E3 */
+  --color-neutral-warm-86: oklch(from var(--color-neutral-warm) 0.86 c h); /* oklch(0.86 0.0023 85) · hsl(40 2.5% 81.7%) · #D1D1CF */
+  --color-neutral-warm-80: oklch(from var(--color-neutral-warm) 0.8 c h); /* oklch(0.8 0.0023 85) · hsl(40 1.7% 74.1%) · #BEBDBC */
+  --color-neutral-warm-72: oklch(from var(--color-neutral-warm) 0.72 c h); /* oklch(0.72 0.0023 85) · hsl(40 1.2% 64.3%) · #A5A4A3 */
+  --color-neutral-warm-64: oklch(from var(--color-neutral-warm) 0.64 c h); /* oklch(0.64 0.0023 85) · hsl(40 0.9% 54.7%) · #8D8C8A */
+  --color-neutral-warm-56: oklch(from var(--color-neutral-warm) 0.56 c h); /* oklch(0.56 0.0023 85) · hsl(40 0.9% 45.4%) · #757473 */
+  --color-neutral-warm-48: oklch(from var(--color-neutral-warm) 0.48 c h); /* oklch(0.48 0.0023 85) · hsl(40 1.1% 36.5%) · #5E5D5C */
+  --color-neutral-warm-42: oklch(from var(--color-neutral-warm) 0.42 c h); /* oklch(0.42 0.0023 85) · hsl(40 1.3% 30.0%) · #4E4D4C */
+  --color-neutral-warm-36: oklch(from var(--color-neutral-warm) 0.36 c h); /* oklch(0.36 0.0023 85) · hsl(40 1.5% 23.8%) · #3E3D3C */
+  --color-neutral-warm-30: oklch(from var(--color-neutral-warm) 0.3 c h); /* oklch(0.3 0.0023 85) · hsl(40 2.0% 17.8%) · #2E2E2C */
+  --color-neutral-warm-25: oklch(from var(--color-neutral-warm) 0.25 c h); /* oklch(0.25 0.0023 85) · hsl(40 2.6% 13.0%) · #222120 */
+  --color-neutral-warm-20: oklch(from var(--color-neutral-warm) 0.2 c h); /* oklch(0.2 0.0023 85) · hsl(40 3.7% 8.5%) · #161615 */
+  --color-neutral-warm-15: oklch(from var(--color-neutral-warm) 0.15 c h); /* oklch(0.15 0.0023 85) · hsl(40 7.0% 4.2%) · #0C0B0A */
+
+  --color-neutral-cool-99: oklch(from var(--color-neutral-cool) 0.99 c h); /* oklch(0.99 0.0034 211) · hsl(190 48.1% 98.5%) · #F9FCFD */
+  --color-neutral-cool-96: oklch(from var(--color-neutral-cool) 0.96 c h); /* oklch(0.96 0.0034 211) · hsl(190 13.3% 94.6%) · #EFF2F3 */
+  --color-neutral-cool-92: oklch(from var(--color-neutral-cool) 0.92 c h); /* oklch(0.92 0.0034 211) · hsl(190 6.7% 89.4%) · #E2E5E6 */
+  --color-neutral-cool-86: oklch(from var(--color-neutral-cool) 0.86 c h); /* oklch(0.86 0.0034 211) · hsl(190 3.8% 81.7%) · #CED1D2 */
+  --color-neutral-cool-80: oklch(from var(--color-neutral-cool) 0.8 c h); /* oklch(0.8 0.0034 211) · hsl(190 2.7% 74.1%) · #BBBEBF */
+  --color-neutral-cool-72: oklch(from var(--color-neutral-cool) 0.72 c h); /* oklch(0.72 0.0034 211) · hsl(190 1.9% 64.3%) · #A2A5A6 */
+  --color-neutral-cool-64: oklch(from var(--color-neutral-cool) 0.64 c h); /* oklch(0.64 0.0034 211) · hsl(190 1.4% 54.7%) · #8A8D8D */
+  --color-neutral-cool-56: oklch(from var(--color-neutral-cool) 0.56 c h); /* oklch(0.56 0.0034 211) · hsl(190 1.4% 45.4%) · #727575 */
+  --color-neutral-cool-48: oklch(from var(--color-neutral-cool) 0.48 c h); /* oklch(0.48 0.0034 211) · hsl(190 1.7% 36.5%) · #5B5E5F */
+  --color-neutral-cool-42: oklch(from var(--color-neutral-cool) 0.42 c h); /* oklch(0.42 0.0034 211) · hsl(190 2.0% 30.0%) · #4B4E4E */
+  --color-neutral-cool-36: oklch(from var(--color-neutral-cool) 0.36 c h); /* oklch(0.36 0.0034 211) · hsl(190 2.4% 23.8%) · #3B3E3E */
+  --color-neutral-cool-30: oklch(from var(--color-neutral-cool) 0.3 c h); /* oklch(0.3 0.0034 211) · hsl(190 3.1% 17.8%) · #2C2E2F */
+  --color-neutral-cool-25: oklch(from var(--color-neutral-cool) 0.25 c h); /* oklch(0.25 0.0034 211) · hsl(190 4.0% 13.0%) · #202222 */
+  --color-neutral-cool-20: oklch(from var(--color-neutral-cool) 0.2 c h); /* oklch(0.2 0.0034 211) · hsl(190 5.8% 8.5%) · #141617 */
+  --color-neutral-cool-15: oklch(from var(--color-neutral-cool) 0.15 c h); /* oklch(0.15 0.0034 211) · hsl(190 11.0% 4.2%) · #0A0C0C */
+
+  /* ---------- 2. Semantic ---------- */
+
+  /* "light" and "dark" describe the color itself, not the mode:
+     a light background, light text (for dark backgrounds), and so on. */
+  --color-background-light-raised: var(--color-neutral-warm-99);
+  --color-background-light-default: var(--color-neutral-warm-96);
+  --color-background-light-sunken: var(--color-neutral-warm-92);
+  --color-background-dark-raised: var(--color-neutral-cool-25);
+  --color-background-dark-default: var(--color-neutral-cool-20);
+  --color-background-dark-sunken: var(--color-neutral-cool-15);
+
+  --color-foreground-light-strong: var(--color-neutral-warm-99);
+  --color-foreground-light-default: var(--color-neutral-warm-86);
+  --color-foreground-light-muted: var(--color-neutral-warm-64);
+  --color-foreground-dark-strong: var(--color-neutral-cool-15);
+  --color-foreground-dark-default: var(--color-neutral-cool-30);
+  --color-foreground-dark-muted: var(--color-neutral-cool-48);
+
+  --color-border-light-default: var(--color-neutral-warm-80);
+  --color-border-dark-default: var(--color-neutral-cool-36);
+
+  /* ---------- 3. Theme ---------- */
+
+  /* Each value is light-dark(light mode, dark mode).
+     Follows the system setting unless data-color-scheme is set (see below). */
+  color-scheme: light dark;
+
+  --color-background-raised: light-dark(
+    var(--color-background-light-raised),
+    var(--color-background-dark-raised)
+  );
+  --color-background-default: light-dark(
+    var(--color-background-light-default),
+    var(--color-background-dark-default)
+  );
+  --color-background-sunken: light-dark(
+    var(--color-background-light-sunken),
+    var(--color-background-dark-sunken)
+  );
+
+  --color-foreground-strong: light-dark(
+    var(--color-foreground-dark-strong),
+    var(--color-foreground-light-strong)
+  );
+  --color-foreground-default: light-dark(
+    var(--color-foreground-dark-default),
+    var(--color-foreground-light-default)
+  );
+  --color-foreground-muted: light-dark(
+    var(--color-foreground-dark-muted),
+    var(--color-foreground-light-muted)
+  );
+
+  --color-border-default: light-dark(
+    var(--color-border-light-default),
+    var(--color-border-dark-default)
+  );
+}
+
+/* Light or dark mode for a page or part of one:
+   <html data-color-scheme="dark">. No attribute = follow the system. */
+[data-color-scheme="light"] {
+  color-scheme: light;
+}
+
+[data-color-scheme="dark"] {
+  color-scheme: dark;
+}

@@ -1,0 +1,46 @@
+{
+  "name": "@kataui/react",
+  "version": "0.1.0",
+  "description": "Kata UI React components.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kataui/kataui.git",
+    "directory": "packages/react"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "browserslist": [
+    "chrome 123",
+    "edge 123",
+    "firefox 128",
+    "safari 18"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && node scripts/copy-css.ts"
+  },
+  "dependencies": {
+    "@kataui/tokens": "^0.1.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1"
+  }
+}

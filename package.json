@@ -1,0 +1,30 @@
+{
+  "name": "kataui",
+  "private": true,
+  "type": "module",
+  "description": "Kata UI is a foundational themeable design system.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "preview"
+  ],
+  "engines": {
+    "node": ">=26",
+    "npm": ">=11"
+  },
+  "packageManager": "npm@11.20.0",
+  "scripts": {
+    "preview": "npm run dev --workspace preview",
+    "build": "npm run build --workspace @kataui/react",
+    "colors": "npm run colors --workspace @kataui/tokens",
+    "colors:check": "npm run colors:check --workspace @kataui/tokens",
+    "typecheck": "tsc -p packages/tokens && tsc -p packages/react --noEmit && tsc -p preview",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2"
+  }
+}

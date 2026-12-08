@@ -1,0 +1,6 @@
+/* Entry point: imports only. `import "@kataui/tokens"` loads this file. */
+@import "./base/colors.css";
+@import "./base/fonts.css";
+@import "./components/button.css";
+@import "./components/card.css";
+@import "./components/input.css";

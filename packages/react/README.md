@@ -1,0 +1,100 @@
+# @kataui/react
+
+Kata UI's React components. Each component brings its own CSS and Kata UI's tokens (`@kataui/tokens`, installed for you).
+
+## Install
+
+```bash
+npm install @kataui/react
+```
+
+## Use
+
+```tsx
+import { Button } from "@kataui/react";
+
+export default function Page() {
+  return <Button>Save</Button>;
+}
+```
+
+No CSS import or setup needed.
+
+## Button
+
+| Prop      | Values                            | Default     |
+| --------- | --------------------------------- | ----------- |
+| `variant` | `"solid"`, `"outline"`, `"ghost"` | `"solid"`   |
+| `color`   | `"neutral"`                       | `"neutral"` |
+
+Every other `<button>` prop works too (`onClick`, `disabled`, `type`…). `type` defaults to `"button"`, so a Button inside a form doesn't submit it unless you set `type="submit"`.
+
+Each prop becomes a data attribute with the same name, which you can see when you inspect the page: `variant="outline"` → `data-variant="outline"`.
+
+## Card
+
+A surface that groups related content. Put anything inside: headings get Card's heading color and font, everything else its text color.
+
+```tsx
+<Card>
+  <Stack gap={0.25}>
+    <h3>Card heading</h3>
+    <p>A short description of what this card is about.</p>
+  </Stack>
+  <Stack direction="row" gap={0.5}>
+    <Input placeholder="Placeholder" />
+    <Button>Button</Button>
+  </Stack>
+</Card>
+```
+
+| Prop      | Values                 | Default   |
+| --------- | ---------------------- | --------- |
+| `variant` | `"solid"`, `"outline"` | `"solid"` |
+
+`solid` has a raised background and no border. `outline` has a border and no background. Every other `<div>` prop works too.
+
+## Input
+
+A text field.
+
+```tsx
+<Input placeholder="name@company.com" />
+```
+
+Every `<input>` prop works (`value`, `placeholder`, `disabled`, `onChange`…). `type` defaults to `"text"`. Input is the same height as Button, so the two line up in a row.
+
+## Stack
+
+Lays its children out in a column or a row, with even space between them.
+
+```tsx
+<Stack gap={1}>
+  <h2>Title</h2>
+  <Stack direction="row" gap={0.5}>
+    <Button>Save</Button>
+    <Button variant="outline">Cancel</Button>
+  </Stack>
+</Stack>
+```
+
+| Prop        | Values              | Default    |
+| ----------- | ------------------- | ---------- |
+| `direction` | `"column"`, `"row"` | `"column"` |
+| `gap`       | a number, in rem    | no gap     |
+
+Every other `<div>` prop works too (`className`, `style`…).
+
+## Light and dark mode
+
+Set `data-color-scheme="light"` or `"dark"` on `<html>` (or any element). Without it, colors follow the system setting.
+
+## Browser support
+
+Chrome 123, Edge 123, Firefox 128 and Safari 18, or newer. Kata UI's colors use relative colors (`oklch(from …)`) and `light-dark()`, which older browsers don't have.
+
+Your app needs no setup for this. By default, build tools like Next and Vite rewrite CSS for older browsers too, which adds fallbacks Kata UI doesn't use. The colors still work. If your app only supports the browsers above, you can say so in your app's `package.json`, and your CSS ships as written, and smaller:
+
+```json
+"browserslist": ["chrome 123", "edge 123", "firefox 128", "safari 18"]
+```

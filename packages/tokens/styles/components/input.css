@@ -1,0 +1,32 @@
+/*
+  Input's color tokens (theme layer: they change with light and dark mode).
+  Named component first: input.color.<part>.<state>.
+  Each value is either one token, or light-dark(light mode, dark mode).
+
+  At rest, an input looks like the outline button's hover state: a see-through
+  inset background, so it reads as sunken on any surface.
+
+  To change one input color everywhere, override its token on :root:
+    --input-color-border-hover: var(--color-foreground-default);
+*/
+
+:root {
+  --input-color-background: light-dark(
+    color-mix(in oklch, var(--color-foreground-strong) 8%, transparent),
+    color-mix(in oklch, var(--color-background-dark-sunken) 60%, transparent)
+  );
+  --input-color-foreground: var(--color-foreground-strong);
+  --input-color-placeholder: var(--color-foreground-muted);
+  --input-color-border-default: var(--color-border-default);
+  --input-color-border-hover: var(--color-foreground-muted);
+  --input-color-focus-ring: color-mix(in oklch, var(--color-foreground-strong) 50%, transparent);
+  --input-color-disabled-background: light-dark(
+    color-mix(in oklch, var(--color-foreground-muted) 6%, transparent),
+    color-mix(in oklch, var(--color-foreground-muted) 8%, transparent)
+  );
+  --input-color-disabled-foreground: color-mix(
+    in oklch,
+    var(--color-foreground-muted) 90%,
+    transparent
+  );
+}

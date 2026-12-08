@@ -1,0 +1,48 @@
+/*
+  Input's layout and states. Its colors are tokens in @kataui/tokens
+  (styles/components/input.css).
+
+  Same size as Button (padding, line height, border, radius), so an input and a
+  button line up in a row.
+*/
+
+.input {
+  background: var(--input-color-background);
+  border: 1px solid var(--input-color-border-default);
+  border-radius: 0.1875rem;
+  box-sizing: border-box;
+  color: var(--input-color-foreground);
+  font-family: var(--font-family-default);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0;
+  min-width: 0;
+  padding: 0.5rem 1rem;
+}
+
+/* Firefox makes placeholders see-through by default; opacity 1 keeps the token's color. */
+.input::placeholder {
+  color: var(--input-color-placeholder);
+  opacity: 1;
+}
+
+.input:hover:not(:disabled) {
+  border-color: var(--input-color-border-hover);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--input-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.input:disabled {
+  background: var(--input-color-disabled-background);
+  border-color: transparent;
+  color: var(--input-color-disabled-foreground);
+  cursor: not-allowed;
+}
+
+.input:disabled::placeholder {
+  color: var(--input-color-disabled-foreground);
+}

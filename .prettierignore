@@ -1,0 +1,6 @@
+node_modules
+dist
+package-lock.json
+
+# Color lines stay on one line so each token and its comment are easy to read.
+packages/tokens/styles/base/colors.css

@@ -1,0 +1,82 @@
+/* Styles for the preview page only. Colors and fonts come from Kata UI's tokens. */
+
+body {
+  background: var(--color-background-default);
+  color: var(--color-foreground-default);
+  font-family: var(--font-family-default);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.page {
+  margin: 0 auto;
+  max-width: 64rem;
+  padding: 2rem;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-foreground-strong);
+  font-family: var(--font-family-heading);
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+.note {
+  color: var(--color-foreground-muted);
+  margin: 0 0 1.5rem;
+}
+
+code {
+  font-family: var(--font-family-monospace);
+}
+
+/* Light above dark: each table has six columns, too wide to sit side by side. */
+.panels {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Each panel sets data-color-scheme, so it shows that mode whatever the system uses. */
+.panel {
+  background: var(--color-background-default);
+  border: 1px solid var(--color-border-default);
+  border-radius: 0.1875rem;
+  color: var(--color-foreground-default);
+  padding: 1.5rem;
+}
+
+section {
+  margin-bottom: 3rem;
+}
+
+.block {
+  margin-top: 2rem;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+.swatch {
+  border: 1px solid var(--color-border-default);
+  border-radius: 50%;
+  box-sizing: border-box;
+  display: block;
+  height: 2rem;
+  width: 2rem;
+}
+
+th {
+  color: var(--color-foreground-muted);
+  font-weight: 400;
+  padding: 0.5rem 1.5rem 0.5rem 0;
+  text-align: left;
+}
+
+td {
+  font-size: 0.875rem;
+  padding: 0.75rem 1.5rem 0.75rem 0;
+}

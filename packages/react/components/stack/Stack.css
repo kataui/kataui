@@ -1,0 +1,14 @@
+/*
+  Stack's layout. It has no colors, so it has no tokens file.
+  --stack-gap comes from the gap prop (gap={1} → 1rem). Without it, there's no gap.
+*/
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, 0);
+}
+
+.stack[data-direction="row"] {
+  flex-direction: row;
+}

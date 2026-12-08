@@ -1,0 +1,35 @@
+{
+  "name": "@kataui/tokens",
+  "version": "0.1.0",
+  "description": "Kata UI design tokens as plain CSS variables: colors and fonts.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kataui/kataui.git",
+    "directory": "packages/tokens"
+  },
+  "files": [
+    "styles"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "browserslist": [
+    "chrome 123",
+    "edge 123",
+    "firefox 128",
+    "safari 18"
+  ],
+  "exports": {
+    ".": "./styles/index.css",
+    "./styles/*": "./styles/*"
+  },
+  "scripts": {
+    "colors": "node scripts/colors.ts",
+    "colors:check": "node scripts/colors.ts --check"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@kataui/react": ["../packages/react/index.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts", "../packages/react/css.d.ts"]
+}

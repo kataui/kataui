@@ -1,0 +1,17 @@
+/*
+  Card's color tokens (theme layer: they change with light and dark mode).
+  Named component first: card.color.<variant>.<part>, or card.color.<part>
+  when both variants share it.
+
+  solid has a background and no border; outline has a border and no background.
+
+  To change one card color everywhere, override its token on :root:
+    --card-color-solid-background: var(--color-background-sunken);
+*/
+
+:root {
+  --card-color-solid-background: var(--color-background-raised);
+  --card-color-outline-border: var(--color-border-default);
+  --card-color-heading: var(--color-foreground-strong);
+  --card-color-foreground: var(--color-foreground-default);
+}

@@ -1,0 +1,48 @@
+/*
+  Card's layout and variants. Its colors are tokens in @kataui/tokens
+  (styles/components/card.css).
+
+  Each variant picks its tokens into these local variables:
+    --card-background, --card-border
+  Both variants keep a 1px border (transparent on solid), so they're the same size.
+*/
+
+.card {
+  background: var(--card-background, transparent);
+  border: 1px solid var(--card-border, transparent);
+  border-radius: 0.1875rem;
+  box-sizing: border-box;
+  color: var(--card-color-foreground);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family-default);
+  font-size: 1rem;
+  gap: 1rem;
+  line-height: 1.6;
+  padding: 1.5rem;
+}
+
+.card[data-variant="solid"] {
+  --card-background: var(--card-color-solid-background);
+}
+
+.card[data-variant="outline"] {
+  --card-border: var(--card-color-outline-border);
+}
+
+/*
+  Headings and paragraphs inside a card. :where() keeps these rules weak,
+  so an app's own class on the element always wins.
+*/
+.card :where(h1, h2, h3, h4, h5, h6) {
+  color: var(--card-color-heading);
+  font-family: var(--font-family-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.card :where(p) {
+  margin: 0;
+}

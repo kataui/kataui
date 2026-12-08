@@ -1,0 +1,99 @@
+# Kata UI
+
+A simple, themeable design system by [Aster Lab](https://asterlab.co): CSS variables for the theme, React components on npm, and a matching Figma library.
+
+## Preview
+
+The preview page shows Kata UI's components in light and dark mode while you work on them. It isn't published.
+
+First time only:
+
+```bash
+nvm use        # switches to the Node version in .nvmrc (26)
+npm install
+```
+
+Then:
+
+```bash
+npm run preview
+```
+
+Open http://localhost:2703. Edits to components and tokens show right away, without building anything. Stop it with Ctrl+C.
+
+## Folders
+
+```
+packages/
+  tokens/                       @kataui/tokens: the theme as plain CSS variables
+    styles/
+      index.css                 imports the files below
+      base/
+        colors.css              colors: primitive, semantic, theme
+        fonts.css               font names and what each is for
+      components/
+        button.css              Button's color tokens
+    scripts/colors.ts           writes the OKLCH · HSL · hex comments in colors.css
+  react/                        @kataui/react: React components
+    index.ts                    exports every component
+    components/
+      button/
+        Button.tsx              the component
+        Button.css              its layout and states
+preview/                        the preview page (not published)
+```
+
+## Scripts
+
+| Command                | What it does                                                    |
+| ---------------------- | --------------------------------------------------------------- |
+| `npm run preview`      | Starts the preview page at http://localhost:2703                |
+| `npm run build`        | Builds `@kataui/react` into `packages/react/dist`               |
+| `npm run colors`       | Rewrites the color comments in `colors.css` (OKLCH · HSL · hex) |
+| `npm run colors:check` | Fails if those comments are out of date                         |
+| `npm run typecheck`    | Checks all TypeScript                                           |
+| `npm run format`       | Formats every file with Prettier                                |
+
+## Publishing
+
+Publish from a clean, committed state, so each npm version matches a commit.
+
+1. Check everything passes. `build` matters: `@kataui/react` publishes its `dist` folder, and nothing rebuilds it at publish time.
+
+   ```bash
+   npm run typecheck && npm run format:check && npm run colors:check && npm run build
+   ```
+
+2. For a new release, bump `version` in `packages/tokens/package.json` and `packages/react/package.json`, plus the `@kataui/tokens` dependency inside react's. Skip this for the first release (0.1.0).
+
+3. Commit and push.
+
+   ```bash
+   git add -A && git commit -m "Release 0.1.0"
+   git push
+   ```
+
+4. Tag the release (optional, but it marks which commit each version came from).
+
+   ```bash
+   git tag v0.1.0 && git push origin v0.1.0
+   ```
+
+5. Log in to npm, if `npm whoami` doesn't show your user.
+
+   ```bash
+   npm login
+   ```
+
+6. Publish tokens first, because react depends on it. With two-factor authentication, npm asks for a code each time.
+
+   ```bash
+   npm publish --workspace @kataui/tokens
+   npm publish --workspace @kataui/react
+   ```
+
+7. Check it worked.
+
+   ```bash
+   npm view @kataui/react
+   ```

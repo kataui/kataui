@@ -1,0 +1,82 @@
+/*
+  Button's color tokens (theme layer: they change with light and dark mode).
+  Named component first: button.color.<color>.<variant>.<part>.<state>.
+  Each value is either one token, or light-dark(light mode, dark mode).
+
+  To change one button color everywhere, override its token on :root:
+    --button-color-neutral-solid-background-default: var(--color-neutral-cool-30);
+  Or only inside part of a page, on a class:
+    .checkout { --button-color-neutral-solid-background-default: … }
+*/
+
+:root {
+  /* ---------- neutral, outline ---------- */
+
+  --button-color-neutral-outline-foreground: var(--color-foreground-strong);
+  --button-color-neutral-outline-background-default: light-dark(
+    color-mix(in oklch, var(--button-color-neutral-outline-foreground) 0%, transparent),
+    color-mix(in oklch, var(--color-background-dark-sunken) 0%, transparent)
+  );
+  --button-color-neutral-outline-background-hover: light-dark(
+    color-mix(in oklch, var(--button-color-neutral-outline-foreground) 8%, transparent),
+    color-mix(in oklch, var(--color-background-dark-sunken) 60%, transparent)
+  );
+  --button-color-neutral-outline-background-active: light-dark(
+    color-mix(in oklch, var(--button-color-neutral-outline-foreground) 12%, transparent),
+    var(--color-background-dark-sunken)
+  );
+  --button-color-neutral-outline-border: var(--color-border-default);
+
+  /* ---------- neutral, solid ---------- */
+
+  /* Inverted: dark in light mode, light in dark mode. */
+  --button-color-neutral-solid-foreground: light-dark(
+    var(--color-foreground-light-strong),
+    var(--color-foreground-dark-strong)
+  );
+  --button-color-neutral-solid-background-default: light-dark(
+    var(--color-background-dark-raised),
+    var(--color-background-light-raised)
+  );
+  --button-color-neutral-solid-background-hover: light-dark(
+    var(--color-background-dark-default),
+    var(--color-background-light-default)
+  );
+  --button-color-neutral-solid-background-active: light-dark(
+    var(--color-background-dark-sunken),
+    var(--color-background-light-sunken)
+  );
+
+  /* ---------- neutral, ghost ---------- */
+
+  --button-color-neutral-ghost-foreground: var(--color-foreground-strong);
+  --button-color-neutral-ghost-background-default: light-dark(
+    color-mix(in oklch, var(--button-color-neutral-ghost-foreground) 0%, transparent),
+    color-mix(in oklch, var(--color-background-dark-sunken) 0%, transparent)
+  );
+  --button-color-neutral-ghost-background-hover: light-dark(
+    color-mix(in oklch, var(--button-color-neutral-ghost-foreground) 8%, transparent),
+    color-mix(in oklch, var(--color-background-dark-sunken) 60%, transparent)
+  );
+  --button-color-neutral-ghost-background-active: light-dark(
+    color-mix(in oklch, var(--button-color-neutral-ghost-foreground) 12%, transparent),
+    var(--color-background-dark-sunken)
+  );
+
+  /* ---------- neutral, every variant ---------- */
+
+  --button-color-neutral-focus-ring: color-mix(
+    in oklch,
+    var(--color-foreground-strong) 50%,
+    transparent
+  );
+  --button-color-neutral-disabled-foreground: color-mix(
+    in oklch,
+    var(--color-foreground-muted) 90%,
+    transparent
+  );
+  --button-color-neutral-disabled-background: light-dark(
+    color-mix(in oklch, var(--color-foreground-muted) 6%, transparent),
+    color-mix(in oklch, var(--color-foreground-muted) 8%, transparent)
+  );
+}
