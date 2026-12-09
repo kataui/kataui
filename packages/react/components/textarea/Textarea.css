@@ -1,0 +1,52 @@
+/*
+  Textarea's layout and states. Its colors are tokens in @kataui/tokens
+  (styles/components/textarea.css).
+
+  Same padding, font, border and radius as Input, so the two match in a form.
+  Only the height differs: it is set by rows, and the user can drag it taller.
+*/
+
+.textarea {
+  background: var(--textarea-color-background);
+  border: 1px solid var(--textarea-color-border-default);
+  border-radius: 0.1875rem;
+  box-sizing: border-box;
+  color: var(--textarea-color-foreground);
+  font-family: var(--font-family-default);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0;
+  min-width: 0;
+  padding: 0.5rem 1rem;
+  resize: vertical;
+  /* A textarea is inline-block and sits on the text baseline, which leaves a gap under it. */
+  vertical-align: top;
+}
+
+/* Firefox makes placeholders see-through by default; opacity 1 keeps the token's color. */
+.textarea::placeholder {
+  color: var(--textarea-color-placeholder);
+  opacity: 1;
+}
+
+.textarea:hover:not(:disabled) {
+  border-color: var(--textarea-color-border-hover);
+}
+
+.textarea:focus-visible {
+  outline: 2px solid var(--textarea-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.textarea:disabled {
+  background: var(--textarea-color-disabled-background);
+  border-color: transparent;
+  color: var(--textarea-color-disabled-foreground);
+  cursor: not-allowed;
+  resize: none;
+}
+
+.textarea:disabled::placeholder {
+  color: var(--textarea-color-disabled-foreground);
+}

@@ -54,7 +54,7 @@ preview/                        the preview page (not published)
 | `npm run typecheck`    | Checks all TypeScript                                           |
 | `npm run format`       | Formats every file with Prettier                                |
 
-## Publishing
+## Publishing version 0.1.0
 
 Publish from a clean, committed state, so each npm version matches a commit.
 
@@ -96,4 +96,46 @@ Publish from a clean, committed state, so each npm version matches a commit.
 
    ```bash
    npm view @kataui/react
+   ```
+
+## Releasing version 0.1.1
+
+Run these from the repo root. Step 4 commits the Textarea work along with the version bump.
+
+1. Bump both packages to 0.1.1.
+
+   ```bash
+   npm version 0.1.1 --workspace @kataui/tokens --workspace @kataui/react --no-git-tag-version
+   ```
+
+2. Point react at the new tokens version. Textarea needs the tokens in `textarea.css`, so react 0.1.1 must not install with tokens 0.1.0.
+
+   ```bash
+   npm pkg set 'dependencies.@kataui/tokens=^0.1.1' --workspace @kataui/react && npm install
+   ```
+
+3. Check everything passes, and build.
+
+   ```bash
+   npm run typecheck && npm run format:check && npm run colors:check && npm run build
+   ```
+
+4. Commit, push and tag.
+
+   ```bash
+   git add -A && git commit -m "Release 0.1.1: Textarea"
+   git push && git tag v0.1.1 && git push origin v0.1.1
+   ```
+
+5. Publish tokens first, then react.
+
+   ```bash
+   npm publish --workspace @kataui/tokens
+   npm publish --workspace @kataui/react
+   ```
+
+6. Check it worked.
+
+   ```bash
+   npm view @kataui/react version
    ```

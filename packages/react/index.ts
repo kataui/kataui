@@ -7,3 +7,5 @@ export { Input } from "./components/input/Input.js";
 export type { InputProps } from "./components/input/Input.js";
 export { Stack } from "./components/stack/Stack.js";
 export type { StackDirection, StackProps } from "./components/stack/Stack.js";
+export { Textarea } from "./components/textarea/Textarea.js";
+export type { TextareaProps } from "./components/textarea/Textarea.js";

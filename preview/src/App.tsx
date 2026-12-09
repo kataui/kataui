@@ -1,5 +1,13 @@
 import type { CSSProperties } from "react";
-import { Button, Card, Input, Stack, type ButtonVariant, type CardVariant } from "@kataui/react";
+import {
+  Button,
+  Card,
+  Input,
+  Stack,
+  Textarea,
+  type ButtonVariant,
+  type CardVariant,
+} from "@kataui/react";
 import { Colors } from "./Colors.tsx";
 
 const variants: ButtonVariant[] = ["solid", "outline", "ghost"];
@@ -26,6 +34,17 @@ const inputStates: { name: string; style?: CSSProperties; disabled?: boolean }[]
   {
     name: "focus",
     style: { outline: "2px solid var(--input-color-focus-ring)", outlineOffset: "2px" },
+  },
+  { name: "disabled", disabled: true },
+];
+
+// Textarea shows its states the same way, with Textarea's own tokens.
+const textareaStates: { name: string; style?: CSSProperties; disabled?: boolean }[] = [
+  { name: "default" },
+  { name: "hover", style: { borderColor: "var(--textarea-color-border-hover)" } },
+  {
+    name: "focus",
+    style: { outline: "2px solid var(--textarea-color-focus-ring)", outlineOffset: "2px" },
   },
   { name: "disabled", disabled: true },
 ];
@@ -109,6 +128,51 @@ export function App() {
                       {inputStates.map((state) => (
                         <td key={state.name}>
                           <Input
+                            placeholder="Placeholder"
+                            defaultValue={content === "filled" ? "Value" : undefined}
+                            disabled={state.disabled}
+                            style={state.style}
+                          />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>Textarea</h2>
+        <p className="note">
+          rows=&#123;3&#125;. Each column shows one state. The default column also responds to
+          hover, click, typing and resizing.
+        </p>
+
+        <div className="panels">
+          {schemes.map((scheme) => (
+            <div key={scheme} className="panel" data-color-scheme={scheme}>
+              <h3>{scheme === "light" ? "Light mode" : "Dark mode"}</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>content</th>
+                    {textareaStates.map((state) => (
+                      <th key={state.name}>{state.name}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {["empty", "filled"].map((content) => (
+                    <tr key={content}>
+                      <td>
+                        <code>{content}</code>
+                      </td>
+                      {textareaStates.map((state) => (
+                        <td key={state.name}>
+                          <Textarea
                             placeholder="Placeholder"
                             defaultValue={content === "filled" ? "Value" : undefined}
                             disabled={state.disabled}

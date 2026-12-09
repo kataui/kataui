@@ -85,6 +85,16 @@ Lays its children out in a column or a row, with even space between them.
 
 Every other `<div>` prop works too (`className`, `style`…).
 
+## Textarea
+
+A multi-line text field. It looks like Input.
+
+```tsx
+<Textarea placeholder="Write a message" />
+```
+
+Every `<textarea>` prop works (`value`, `placeholder`, `disabled`, `onChange`…). `rows` defaults to `3`. The user can drag it taller.
+
 ## Light and dark mode
 
 Set `data-color-scheme="light"` or `"dark"` on `<html>` (or any element). Without it, colors follow the system setting.
