@@ -1,16 +1,29 @@
 /* Styles for the preview page only. Colors and fonts come from Kata UI's tokens. */
 
+/* Menu links glide to their section instead of jumping.
+   Not for people who asked their system to reduce motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   background: var(--color-background-default);
   color: var(--color-foreground-default);
-  font-family: var(--font-family-default);
-  font-size: 1rem;
-  line-height: 1.6;
   margin: 0;
 }
 
+/* The side menu on the left, the page on the right, centered together. */
+.layout {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 68rem);
+  justify-content: center;
+  padding-left: 2rem;
+}
+
+/* 64rem of content, plus 2rem of padding on each side. */
 .page {
-  margin: 0 auto;
   max-width: 64rem;
   padding: 2rem;
 }
@@ -58,15 +71,6 @@ section {
 
 table {
   border-collapse: collapse;
-}
-
-.swatch {
-  border: 1px solid var(--color-border-default);
-  border-radius: 50%;
-  box-sizing: border-box;
-  display: block;
-  height: 2rem;
-  width: 2rem;
 }
 
 th {

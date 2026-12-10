@@ -10,7 +10,7 @@ export type ButtonVariant = "solid" | "outline" | "ghost";
 export interface ButtonProps extends Omit<ComponentPropsWithRef<"button">, "color"> {
   /** Color family. Defaults to neutral. */
   color?: ButtonColor;
-  /** How the button looks. Defaults to solid. */
+  /** How the button looks. Defaults to outline. */
   variant?: ButtonVariant;
 }
 
@@ -21,7 +21,7 @@ export interface ButtonProps extends Omit<ComponentPropsWithRef<"button">, "colo
  */
 export function Button({
   color = "neutral",
-  variant = "solid",
+  variant = "outline",
   type = "button",
   className,
   ...props

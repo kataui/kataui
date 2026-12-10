@@ -1,0 +1,37 @@
+/* Sticks to the top of the window while the page scrolls past it. */
+.side-menu {
+  align-self: start;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem 0;
+  position: sticky;
+  top: 0;
+}
+
+.side-menu-heading {
+  color: var(--color-foreground-strong);
+  font-family: var(--font-family-heading);
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.side-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.side-menu-link {
+  color: var(--color-foreground-default);
+  text-decoration: none;
+}
+
+.side-menu-link:hover {
+  color: var(--color-foreground-strong);
+  text-decoration: underline;
+}

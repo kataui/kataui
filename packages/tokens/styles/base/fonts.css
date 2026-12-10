@@ -1,22 +1,13 @@
-/*
-  Kata UI fonts, in two layers:
-  1. Primitive: the font names.
-  2. Semantic: what each font is for, with fallbacks.
-
-  These only name the fonts. They don't load them: until a font is loaded
-  on the page, the browser uses the fallback after it.
-*/
-
 :root {
-  /* ---------- 1. Primitive ---------- */
-
   --font-family-spline-sans: "Spline Sans";
   --font-family-inter: "Inter";
   --font-family-spline-sans-mono: "Spline Sans Mono";
 
-  /* ---------- 2. Semantic ---------- */
-
   --font-family-heading: var(--font-family-spline-sans), ui-sans-serif, system-ui, sans-serif;
   --font-family-default: var(--font-family-inter), ui-sans-serif, system-ui, sans-serif;
   --font-family-monospace: var(--font-family-spline-sans-mono), ui-monospace, monospace;
+
+  --font-size-large: clamp(1.0625rem, 1.875vw, 1.125rem); /* 17-18px */
+  --font-size-regular: clamp(0.9375rem, 1.667vw, 1rem); /* 15-16px */
+  --font-size-small: clamp(0.8125rem, 1.458vw, 0.875rem); /* 13-14px */
 }

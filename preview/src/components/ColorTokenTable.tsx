@@ -1,21 +1,21 @@
 import { useEffect, useRef, useState } from "react";
-import { formatAll } from "../../packages/tokens/scripts/color-formats.ts";
-
-const steps = [99, 96, 92, 86, 80, 72, 64, 56, 48, 42, 36, 30, 25, 20, 15];
-const bases = ["--color-neutral-warm", "--color-neutral-cool"];
-const scales = [
-  { title: "Warm scale", tokens: steps.map((step) => `--color-neutral-warm-${step}`) },
-  { title: "Cool scale", tokens: steps.map((step) => `--color-neutral-cool-${step}`) },
-];
+import { formatAll } from "../../../packages/tokens/scripts/color-formats.ts";
+import "./ColorTokenTable.css";
 
 type Formats = { oklch: string; hsl: string; hex: string };
 
+/** color.neutral-warm.99 → --color-neutral-warm-99 */
+function cssVariable(token: string) {
+  return `--${token.replaceAll(".", "-")}`;
+}
+
 /*
+  Takes token names as Figma and the docs write them: color.neutral-warm.99.
   Shows colors with their OKLCH · HSL · hex values, read from the page itself:
   each swatch is painted with its token, then the browser says what color it
   ended up as. So the numbers are always the live ones, including overrides.
 */
-function ColorTable({ tokens }: { tokens: string[] }) {
+export function ColorTokenTable({ tokens }: { tokens: string[] }) {
   const table = useRef<HTMLTableElement>(null);
   const [values, setValues] = useState<Record<string, Formats>>({});
 
@@ -36,21 +36,25 @@ function ColorTable({ tokens }: { tokens: string[] }) {
   }, []);
 
   return (
-    <table ref={table}>
+    <table className="color-token-table" ref={table}>
       <thead>
         <tr>
           <th></th>
-          <th>token</th>
+          <th>Token</th>
           <th>OKLCH</th>
           <th>HSL</th>
-          <th>hex</th>
+          <th>Hex</th>
         </tr>
       </thead>
       <tbody>
         {tokens.map((token) => (
           <tr key={token}>
             <td>
-              <span className="swatch" data-token={token} style={{ background: `var(${token})` }} />
+              <span
+                className="swatch"
+                data-token={token}
+                style={{ background: `var(${cssVariable(token)})` }}
+              />
             </td>
             <td>
               <code>{token}</code>
@@ -62,24 +66,5 @@ function ColorTable({ tokens }: { tokens: string[] }) {
         ))}
       </tbody>
     </table>
-  );
-}
-
-export function Colors() {
-  return (
-    <section>
-      <h2>Colors</h2>
-
-      <h3>Neutral bases</h3>
-      <p className="note">Each scale below is built from one of these.</p>
-      <ColorTable tokens={bases} />
-
-      {scales.map((scale) => (
-        <div key={scale.title} className="block">
-          <h3>{scale.title}</h3>
-          <ColorTable tokens={scale.tokens} />
-        </div>
-      ))}
-    </section>
   );
 }

@@ -24,7 +24,7 @@ No CSS import or setup needed.
 
 | Prop      | Values                            | Default     |
 | --------- | --------------------------------- | ----------- |
-| `variant` | `"solid"`, `"outline"`, `"ghost"` | `"solid"`   |
+| `variant` | `"solid"`, `"outline"`, `"ghost"` | `"outline"` |
 | `color`   | `"neutral"`                       | `"neutral"` |
 
 Every other `<button>` prop works too (`onClick`, `disabled`, `type`…). `type` defaults to `"button"`, so a Button inside a form doesn't submit it unless you set `type="submit"`.
