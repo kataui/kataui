@@ -18,7 +18,7 @@ export default function Page() {
 }
 ```
 
-No CSS import or setup needed.
+No CSS import or setup needed. The fonts come with it too: Onest for text and Martian Mono for code. To use your own, see [Fonts in @kataui/tokens](https://github.com/kataui/kataui/tree/main/packages/tokens#fonts).
 
 ## Button
 

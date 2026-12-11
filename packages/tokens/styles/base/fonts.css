@@ -1,13 +1,45 @@
-:root {
-  --font-family-spline-sans: "Spline Sans";
-  --font-family-inter: "Inter";
-  --font-family-spline-sans-mono: "Spline Sans Mono";
+/*
+  Kata UI's fonts: Onest for text and headings, Martian Mono for code.
 
-  --font-family-heading: var(--font-family-spline-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-family-default: var(--font-family-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-family-monospace: var(--font-family-spline-sans-mono), ui-monospace, monospace;
+  The two imports below load them from Fontsource packages, which npm installs
+  with @kataui/tokens. Your build tool copies the font files into your app, so
+  they're served from your own site, with no requests to Google or anyone else.
+
+  A browser only downloads a font file when text on the page uses it. To use
+  your own fonts, override the semantic tokens on :root in your CSS, and Onest
+  and Martian Mono are never downloaded:
+    --font-family-default: "Your Font", sans-serif;
+*/
+
+@import "@fontsource-variable/onest";
+@import "@fontsource-variable/martian-mono";
+
+:root {
+  /* Fontsource names its variable fonts "… Variable". */
+  --font-family-martian-mono: "Martian Mono Variable";
+  --font-family-onest: "Onest Variable";
+
+  --font-family-heading: var(--font-family-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-family-default: var(--font-family-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-family-monospace: var(--font-family-martian-mono), ui-monospace, monospace;
 
   --font-size-large: clamp(1.0625rem, 1.875vw, 1.125rem); /* 17-18px */
   --font-size-regular: clamp(0.9375rem, 1.667vw, 1rem); /* 15-16px */
   --font-size-small: clamp(0.8125rem, 1.458vw, 0.875rem); /* 13-14px */
+
+  --line-height-default: 1.625;
+  --line-height-heading: 1.2;
 }
+
+body {
+  font-family: var(--font-family-default);
+  font-size: var(--font-size-regular);
+  line-height: var(--line-height-default);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: var(--line-height-heading);
+}
+
+h1 { letter-spacing: -2%; }
+h2 { letter-spacing: -1%; }

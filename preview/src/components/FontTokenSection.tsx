@@ -3,9 +3,11 @@ import "./FontTokenSection.css";
 
 /*
   Reads the font tokens straight from fonts.css, so this section always matches
-  the code. Names are shown as Figma and the docs write them: font.family.inter.
+  the code. Names are shown as Figma and the docs write them: font.family.onest.
+  Comments are dropped first: they hold override examples that look like tokens.
 */
-const tokens = [...fontsCss.matchAll(/^\s*--(font-[a-z-]+):\s*(.+?);/gm)].map(
+const fontsCode = fontsCss.replace(/\/\*[\s\S]*?\*\//g, "");
+const tokens = [...fontsCode.matchAll(/^\s*--(font-[a-z-]+):\s*(.+?);/gm)].map(
   ([, name = "", value = ""]) => ({
     name: name.replace(/^font-(family|size)-/, "font.$1."),
     cssVariable: `--${name}`,
@@ -61,9 +63,14 @@ function Sample({ family, size }: { family?: string; size?: string }) {
 export function FontTokenSection() {
   return (
     <section id="fonts">
-      <h2>Fonts</h2>
+      <h3>Fonts</h3>
+      <p className="note">
+        Onest and Martian Mono come with @kataui/tokens, from Fontsource. They're served from the
+        app's own site, and only downloaded when text uses them. To use other fonts, override the
+        semantic tokens.
+      </p>
 
-      <h3>Primitive</h3>
+      <h4>Primitive</h4>
       <table className="font-token-table">
         <thead>
           <tr>
@@ -88,7 +95,7 @@ export function FontTokenSection() {
       </table>
 
       <div className="block">
-        <h3>Semantic</h3>
+        <h4>Semantic</h4>
         <table className="font-token-table">
           <thead>
             <tr>
@@ -118,7 +125,7 @@ export function FontTokenSection() {
       </div>
 
       <div className="block">
-        <h3>Responsive</h3>
+        <h4>Responsive</h4>
         <table className="font-token-table">
           <thead>
             <tr>

@@ -15,6 +15,7 @@ const groups = [
       { id: "button", label: "Button" },
       { id: "card", label: "Card" },
       { id: "input", label: "Input" },
+      { id: "stack", label: "Stack" },
       { id: "textarea", label: "Textarea" },
     ],
   },
@@ -24,6 +25,10 @@ const groups = [
 export function SideMenu() {
   return (
     <nav aria-label="Sections" className="side-menu">
+      {/* Text for now. A logo replaces it later. "#" scrolls back to the top. */}
+      <a className="side-menu-home" href="#">
+        Kata UI
+      </a>
       {groups.map((group) => (
         <div key={group.heading}>
           <p className="side-menu-heading">{group.heading}</p>

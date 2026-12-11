@@ -1,0 +1,100 @@
+import type { CSSProperties } from "react";
+import { Button, type ButtonVariant } from "@kataui/react";
+import { ComponentTokenTable, type TokenGroup } from "./ComponentTokenTable.tsx";
+
+// Outline first: it's the default. Same order as Figma.
+const variants: ButtonVariant[] = ["outline", "solid", "ghost"];
+const schemes = ["light", "dark"] as const;
+
+type State = "default" | "hover" | "active" | "focus" | "disabled";
+
+// CSS can't switch :hover, :active or :focus-visible on by itself, so the preview
+// shows those states by applying each state's own Button variable directly.
+// Button itself is unchanged.
+const states: { name: State; style?: CSSProperties; disabled?: boolean }[] = [
+  { name: "default" },
+  { name: "hover", style: { background: "var(--button-background-hover)" } },
+  { name: "active", style: { background: "var(--button-background-active)" } },
+  {
+    name: "focus",
+    style: { outline: "2px solid var(--button-focus-ring)", outlineOffset: "2px" },
+  },
+  { name: "disabled", disabled: true },
+];
+
+/** The tokens one variant uses in one state, as Figma lists them. */
+function tokensFor(variant: ButtonVariant, state: State) {
+  const base = "button.color.neutral";
+  if (state === "disabled") {
+    return [`${base}.disabled.background`, `${base}.disabled.foreground`];
+  }
+  // Focus keeps the default background and adds the ring.
+  const background = state === "focus" ? "default" : state;
+  return [
+    `${base}.${variant}.background.${background}`,
+    `${base}.${variant}.foreground`,
+    ...(variant === "outline" ? [`${base}.outline.border`] : []),
+    ...(state === "focus" ? [`${base}.focus-ring`] : []),
+  ];
+}
+
+const groups: TokenGroup[] = variants.flatMap((variant) =>
+  states.map((state) => ({
+    label: `${variant}, ${state.name}`,
+    example: (
+      <Button variant={variant} disabled={state.disabled} style={state.style}>
+        Button
+      </Button>
+    ),
+    tokens: tokensFor(variant, state.name),
+  })),
+);
+
+export function ButtonSection() {
+  return (
+    <section id="button">
+      <h3>Button</h3>
+
+      <h4>color="neutral"</h4>
+      <p className="note">
+        Each column shows one state. The default column also responds to hover, press and tab.
+      </p>
+
+      <div className="panels">
+        {schemes.map((scheme) => (
+          <div key={scheme} className="panel" data-color-scheme={scheme}>
+            <h5>{scheme === "light" ? "Light mode" : "Dark mode"}</h5>
+            <table>
+              <thead>
+                <tr>
+                  <th>variant</th>
+                  {states.map((state) => (
+                    <th key={state.name}>{state.name}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {variants.map((variant) => (
+                  <tr key={variant}>
+                    <td>
+                      <code>{variant}</code>
+                    </td>
+                    {states.map((state) => (
+                      <td key={state.name}>
+                        <Button variant={variant} disabled={state.disabled} style={state.style}>
+                          Button
+                        </Button>
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+      </div>
+
+      <ComponentTokenTable groups={groups} />
+    </section>
+  );
+}

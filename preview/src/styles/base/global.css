@@ -30,20 +30,49 @@ body {
 
 h1,
 h2,
-h3 {
+h3,
+h4,
+h5 {
   color: var(--color-foreground-strong);
   font-family: var(--font-family-heading);
+  font-weight: 600;
   line-height: 1.2;
   margin: 0 0 0.5rem;
+}
+
+/* The page title. */
+h1 {
+  font-size: 2.5rem;
+}
+
+/* The two groups, as in the side menu: Tokens and Components. */
+h2 {
+  border-bottom: 1px solid var(--color-border-default);
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  padding-bottom: 0.75rem;
+}
+
+/* One section: Colors, Fonts, Button, Card… */
+h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Parts of a section: color="neutral", Tokens, Warm scale… */
+h4 {
+  font-size: 1.125rem;
+}
+
+/* The heading inside a panel: Light mode, Dark mode tokens… */
+h5 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
 }
 
 .note {
   color: var(--color-foreground-muted);
   margin: 0 0 1.5rem;
-}
-
-code {
-  font-family: var(--font-family-monospace);
 }
 
 /* Light above dark: each table has six columns, too wide to sit side by side. */

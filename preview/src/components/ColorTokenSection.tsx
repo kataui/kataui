@@ -10,15 +10,15 @@ const scales = [
 export function ColorTokenSection() {
   return (
     <section id="colors">
-      <h2>Colors</h2>
+      <h3>Colors</h3>
 
-      <h3>Neutral bases</h3>
+      <h4>Neutral bases</h4>
       <p className="note">Each scale below is built from one of these.</p>
       <ColorTokenTable tokens={bases} />
 
       {scales.map((scale) => (
         <div key={scale.title} className="block">
-          <h3>{scale.title}</h3>
+          <h4>{scale.title}</h4>
           <ColorTokenTable tokens={scale.tokens} />
         </div>
       ))}

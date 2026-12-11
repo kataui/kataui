@@ -7,7 +7,7 @@ Kata UI's design tokens: colors and fonts as plain CSS variables. `@kataui/react
 | File                     | What it holds                                         |
 | ------------------------ | ----------------------------------------------------- |
 | `styles/base/colors.css` | Colors in three layers: primitive, semantic and theme |
-| `styles/base/fonts.css`  | Font names and what each one is for                   |
+| `styles/base/fonts.css`  | Loads the fonts, and says what each one is for        |
 | `styles/index.css`       | Imports both                                          |
 
 ## Using it without React
@@ -41,6 +41,30 @@ Or set one neutral for both scales:
 ```
 
 Leave `--color-washi` and `--color-sumi` as they are: they're Kata UI's own named colors, and the neutral bases are there so you never need to change them.
+
+## Fonts
+
+Kata UI uses [Onest](https://fonts.google.com/specimen/Onest) for text and headings (weights 100 to 900), and [Martian Mono](https://fonts.google.com/specimen/Martian+Mono) for code (100 to 800). Both are variable fonts.
+
+They come with this package. npm installs them from [Fontsource](https://fontsource.org), and your build tool (Vite, Next…) copies the font files into your app. They're served from your own site, with no requests to Google or anyone else.
+
+### Using your own fonts
+
+Load your fonts however you like, then override the font tokens on `:root`:
+
+```css
+:root {
+  --font-family-default: "Your Font", sans-serif;
+  --font-family-heading: "Your Font", sans-serif;
+  --font-family-monospace: "Your Mono", monospace;
+}
+```
+
+A browser only downloads a font file when text on the page uses it, so Onest and Martian Mono are then never downloaded.
+
+### Build tools
+
+`fonts.css` imports the Fontsource packages by name, so it needs a build tool that finds npm packages in CSS. Vite, Next and webpack all do.
 
 ## Light and dark mode
 

@@ -30,7 +30,7 @@ packages/
       index.css                 imports the files below
       base/
         colors.css              colors: primitive, semantic, theme
-        fonts.css               font names and what each is for
+        fonts.css               loads the fonts (Fontsource), says what each is for
       components/
         button.css              Button's color tokens
     scripts/colors.ts           writes the OKLCH · HSL · hex comments in colors.css

@@ -1,0 +1,10 @@
+:root {
+  --code-font-family: var(--font-family-monospace);
+  --code-font-size-small: clamp(0.75rem, 1.354vw, 0.8125rem);
+}
+
+code,
+pre {
+  font-family: var(--code-font-family);
+  font-size: var(--code-font-size-small);
+}
