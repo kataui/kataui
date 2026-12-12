@@ -1,33 +1,38 @@
-/* Sticks to the top of the window while the page scrolls past it. */
-.side-menu {
+.page-side-nav {
   align-self: start;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   font-size: var(--font-size-small);
-  gap: 1.5rem;
+  gap: 1.625rem;
   padding: 2rem 0;
   position: sticky;
   top: 0;
 }
 
-/* "Kata UI" at the top. Links to the top of the page. */
-.side-menu-home {
+/*
+  page side nav logo: currently only text "Kata UI"
+*/
+
+.page-side-nav-logo {
   color: var(--color-foreground-strong);
   font-family: var(--font-family-heading);
-  font-size: 1.25rem;
+  font-size: var(--font-size-xlarge);
   font-weight: 600;
   text-decoration: none;
 }
 
-.side-menu-heading {
+/*
+  side nav section: heading + list of links
+*/
+
+.page-side-nav-section-heading {
   color: var(--color-foreground-strong);
-  font-family: var(--font-family-heading);
-  font-weight: 600;
-  margin: 0 0 0.625rem;
+  letter-spacing: 8%;
+  text-transform: uppercase;
 }
 
-.side-menu-list {
+.page-side-nav-list {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -36,12 +41,12 @@
   padding: 0;
 }
 
-.side-menu-link {
+.page-side-nav-link {
   color: var(--color-foreground-default);
   text-decoration: none;
 }
 
-.side-menu-link:hover {
+.page-side-nav-link:hover {
   color: var(--color-foreground-strong);
   text-decoration: underline;
 }

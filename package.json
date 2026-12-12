@@ -2,7 +2,7 @@
   "name": "kataui",
   "private": true,
   "type": "module",
-  "description": "Kata UI is a foundational themeable design system.",
+  "description": "Kata UI is a design system foundation.",
   "license": "MIT",
   "workspaces": [
     "packages/*",

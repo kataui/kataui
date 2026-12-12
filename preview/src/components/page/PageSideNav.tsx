@@ -1,4 +1,5 @@
-import "./SideMenu.css";
+import { Stack } from "@kataui/react";
+import "./PageSideNav.css";
 
 /** Each link jumps to the section with that id on the page. */
 const groups = [
@@ -21,28 +22,26 @@ const groups = [
   },
 ];
 
-/** The menu on the left. It stays in view while the page scrolls. */
-export function SideMenu() {
+function PageSideNav() {
   return (
-    <nav aria-label="Sections" className="side-menu">
-      {/* Text for now. A logo replaces it later. "#" scrolls back to the top. */}
-      <a className="side-menu-home" href="#">
-        Kata UI
-      </a>
+    <nav aria-label="Sections" className="page-side-nav">
+      <a className="page-side-nav-logo" href="#">Kata UI</a>
       {groups.map((group) => (
-        <div key={group.heading}>
-          <p className="side-menu-heading">{group.heading}</p>
-          <ul className="side-menu-list">
+        <Stack gap={.75} key={group.heading}>
+          <h6 className="page-side-nav-section-heading">{group.heading}</h6>
+          <ul className="page-side-nav-list">
             {group.links.map((link) => (
               <li key={link.id}>
-                <a className="side-menu-link" href={`#${link.id}`}>
+                <a className="page-side-nav-link" href={`#${link.id}`}>
                   {link.label}
                 </a>
               </li>
             ))}
           </ul>
-        </div>
+        </Stack>
       ))}
     </nav>
   );
 }
+
+export { PageSideNav };

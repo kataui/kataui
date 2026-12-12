@@ -14,18 +14,12 @@ body {
   margin: 0;
 }
 
-/* The side menu on the left, the page on the right, centered together. */
+/* The side nav on the left, the main content on the right, centered together. */
 .layout {
   display: grid;
   grid-template-columns: 12rem minmax(0, 68rem);
   justify-content: center;
   padding-left: 2rem;
-}
-
-/* 64rem of content, plus 2rem of padding on each side. */
-.page {
-  max-width: 64rem;
-  padding: 2rem;
 }
 
 h1,
@@ -45,7 +39,7 @@ h1 {
   font-size: 2.5rem;
 }
 
-/* The two groups, as in the side menu: Tokens and Components. */
+/* The two groups, as in the side nav: Tokens and Components. */
 h2 {
   border-bottom: 1px solid var(--color-border-default);
   font-size: 2rem;
@@ -91,7 +85,7 @@ h5 {
 }
 
 section {
-  margin-bottom: 3rem;
+  margin-block: 2rem;
 }
 
 .block {

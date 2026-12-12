@@ -1,0 +1,5 @@
+/* 64rem of content, plus 2rem of padding on each side. */
+.page-main {
+  max-width: 64rem;
+  padding: 2rem;
+}

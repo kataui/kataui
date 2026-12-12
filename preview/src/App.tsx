@@ -3,22 +3,24 @@ import { CardSection } from "./components/CardSection.tsx";
 import { ColorTokenSection } from "./components/ColorTokenSection.tsx";
 import { FontTokenSection } from "./components/FontTokenSection.tsx";
 import { InputSection } from "./components/InputSection.tsx";
-import { SideMenu } from "./components/SideMenu.tsx";
+import { PageMain } from "./components/page/PageMain.tsx";
+import { PageSideNav } from "./components/page/PageSideNav.tsx";
 import { StackSection } from "./components/StackSection.tsx";
 import { TextareaSection } from "./components/TextareaSection.tsx";
 
-/** Same groups and order as the side menu. */
+/** Same groups and order as the side nav. */
 export function App() {
   return (
     <div className="layout">
-      <SideMenu />
-      <main className="page">
+      <PageSideNav />
+      <PageMain>
         <h1>Kata UI</h1>
         <p>
-          Kata UI is an open-source design system foundation by Aster Lab: a black-and-white base of
-          CSS tokens, React components built on them, and a Figma library that matches the code
-          1-to-1. You theme it by overriding the tokens. This page shows every token and component
-          in light and dark mode.
+          Kata UI is a design system foundation with a comprehensive React library
+          and a corresponding Figma component library for easy transition between
+          design and code. Kata's set of structured tokens allow for easy theming
+          of everything from colors, fonts, and spacing, to component-specific
+          properties.
         </p>
 
         <section id="tokens">
@@ -35,7 +37,7 @@ export function App() {
           <StackSection />
           <TextareaSection />
         </section>
-      </main>
+      </PageMain>
     </div>
   );
 }
