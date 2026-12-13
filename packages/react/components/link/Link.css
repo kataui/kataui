@@ -1,0 +1,33 @@
+/*
+  Link's layout and states. Its colors are tokens in @kataui/tokens
+  (styles/components/link.css).
+
+  Link takes its font and color from the text around it.
+  nav is underlined on hover; inline is always underlined.
+*/
+
+.link {
+  color: var(--link-color-foreground-default);
+  font: inherit;
+  text-decoration: none;
+}
+
+.link[data-variant="inline"] {
+  text-decoration: underline;
+}
+
+/* Inside color, currentColor is the text color around the link,
+   so the hover token darkens that. */
+.link:hover {
+  color: var(--link-color-foreground-hover);
+}
+
+.link[data-variant="nav"]:hover {
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  border-radius: 0.1875rem;
+  outline: 2px solid var(--link-color-focus-ring);
+  outline-offset: 2px;
+}

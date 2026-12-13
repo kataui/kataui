@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Button, type ButtonVariant } from "@kataui/react";
+import { Button, type ButtonVariant, Stack } from "@kataui/react";
 import { ComponentTokenTable, type TokenGroup } from "./ComponentTokenTable.tsx";
 
 // Outline first: it's the default. Same order as Figma.
@@ -52,49 +52,47 @@ const groups: TokenGroup[] = variants.flatMap((variant) =>
 
 export function ButtonSection() {
   return (
-    <section id="button">
+    <Stack gap={1.5} id="button">
       <h3>Button</h3>
 
-      <h4>color="neutral"</h4>
-      <p className="note">
-        Each column shows one state. The default column also responds to hover, press and tab.
-      </p>
-
-      <div className="panels">
-        {schemes.map((scheme) => (
-          <div key={scheme} className="panel" data-color-scheme={scheme}>
-            <h5>{scheme === "light" ? "Light mode" : "Dark mode"}</h5>
-            <table>
-              <thead>
-                <tr>
-                  <th>variant</th>
-                  {states.map((state) => (
-                    <th key={state.name}>{state.name}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {variants.map((variant) => (
-                  <tr key={variant}>
-                    <td>
-                      <code>{variant}</code>
-                    </td>
+      <Stack gap={0.5}>
+        <h4>color="neutral"</h4>
+        <div className="panels">
+          {schemes.map((scheme) => (
+            <div key={scheme} className="panel" data-color-scheme={scheme}>
+              <h5>{scheme === "light" ? "Light mode" : "Dark mode"}</h5>
+              <table>
+                <thead>
+                  <tr>
+                    <th>variant</th>
                     {states.map((state) => (
-                      <td key={state.name}>
-                        <Button variant={variant} disabled={state.disabled} style={state.style}>
-                          Button
-                        </Button>
-                      </td>
+                      <th key={state.name}>{state.name}</th>
                     ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ))}
-      </div>
+                </thead>
+                <tbody>
+                  {variants.map((variant) => (
+                    <tr key={variant}>
+                      <td>
+                        <code>{variant}</code>
+                      </td>
+                      {states.map((state) => (
+                        <td key={state.name}>
+                          <Button variant={variant} disabled={state.disabled} style={state.style}>
+                            Button
+                          </Button>
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
+        </div>
+      </Stack>
 
       <ComponentTokenTable groups={groups} />
-    </section>
+    </Stack>
   );
 }

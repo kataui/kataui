@@ -65,11 +65,7 @@
 
   /* ---------- neutral, every variant ---------- */
 
-  --button-color-neutral-focus-ring: color-mix(
-    in oklch,
-    var(--color-foreground-strong) 50%,
-    transparent
-  );
+  --button-color-neutral-focus-ring: var(--color-focus-ring);
   --button-color-neutral-disabled-foreground: color-mix(
     in oklch,
     var(--color-foreground-muted) 90%,

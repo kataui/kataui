@@ -1,6 +1,6 @@
 {
   "name": "@kataui/tokens",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Kata UI design tokens as plain CSS variables: colors and fonts.",
   "license": "MIT",
   "type": "module",
@@ -16,9 +16,9 @@
     "*.css"
   ],
   "browserslist": [
-    "chrome 123",
-    "edge 123",
-    "firefox 128",
+    "chrome 131",
+    "edge 131",
+    "firefox 133",
     "safari 18"
   ],
   "exports": {

@@ -39,11 +39,8 @@ const groups: TokenGroup[] = [
 
 export function CardSection() {
   return (
-    <section id="card">
+    <Stack gap={1.5} id="card">
       <h3>Card</h3>
-      <p className="note">
-        solid and outline, each with a heading, text, and an Input and Button row.
-      </p>
 
       <div className="panels">
         {schemes.map((scheme) => (
@@ -60,6 +57,6 @@ export function CardSection() {
 
       {/* Figma's Card column widths. */}
       <ComponentTokenTable groups={groups} columns={[352, 48, 360, 300, 178]} />
-    </section>
+    </Stack>
   );
 }

@@ -1,3 +1,4 @@
+import { Stack } from "@kataui/react";
 import fontsCss from "../../../packages/tokens/styles/base/fonts.css?raw";
 import "./FontTokenSection.css";
 
@@ -62,39 +63,43 @@ function Sample({ family, size }: { family?: string; size?: string }) {
 
 export function FontTokenSection() {
   return (
-    <section id="fonts">
-      <h3>Fonts</h3>
-      <p className="note">
-        Onest and Martian Mono come with @kataui/tokens, from Fontsource. They're served from the
-        app's own site, and only downloaded when text uses them. To use other fonts, override the
-        semantic tokens.
-      </p>
+    <Stack gap={1.5} id="fonts">
+      <Stack gap={0.5}>
+        <h3>Fonts</h3>
+        <p>
+          Onest and Martian Mono come with @kataui/tokens, from Fontsource. They're served from the
+          app's own site, and only downloaded when text uses them. To use other fonts, override the
+          semantic tokens.
+        </p>
+      </Stack>
 
-      <h4>Primitive</h4>
-      <table className="font-token-table">
-        <thead>
-          <tr>
-            <th></th>
-            <th>Token</th>
-            <th>Value</th>
-          </tr>
-        </thead>
-        <tbody>
-          {primitiveFamilies.map((token) => (
-            <tr key={token.name}>
-              <td>
-                <Sample family={token.cssVariable} />
-              </td>
-              <td>
-                <code>{token.name}</code>
-              </td>
-              <td>{token.value}</td>
+      <Stack gap={0.5}>
+        <h4>Primitive</h4>
+        <table className="font-token-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Token</th>
+              <th>Value</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {primitiveFamilies.map((token) => (
+              <tr key={token.name}>
+                <td>
+                  <Sample family={token.cssVariable} />
+                </td>
+                <td>
+                  <code>{token.name}</code>
+                </td>
+                <td>{token.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Stack>
 
-      <div className="block">
+      <Stack gap={0.5}>
         <h4>Semantic</h4>
         <table className="font-token-table">
           <thead>
@@ -122,9 +127,9 @@ export function FontTokenSection() {
             ))}
           </tbody>
         </table>
-      </div>
+      </Stack>
 
-      <div className="block">
+      <Stack gap={0.5}>
         <h4>Responsive</h4>
         <table className="font-token-table">
           <thead>
@@ -152,7 +157,7 @@ export function FontTokenSection() {
             ))}
           </tbody>
         </table>
-      </div>
-    </section>
+      </Stack>
+    </Stack>
   );
 }

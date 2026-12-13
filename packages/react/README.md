@@ -64,6 +64,26 @@ A text field.
 
 Every `<input>` prop works (`value`, `placeholder`, `disabled`, `onChange`…). `type` defaults to `"text"`. Input is the same height as Button, so the two line up in a row.
 
+## Link
+
+A link that takes its font and color from the text around it. On hover, it gets a little darker.
+
+```tsx
+<Link href="/docs">Docs</Link>
+
+<p>
+  Read the <Link href="/guide" variant="inline">setup guide</Link> first.
+</p>
+```
+
+| Prop      | Values              | Default |
+| --------- | ------------------- | ------- |
+| `variant` | `"nav"`, `"inline"` | `"nav"` |
+
+`nav` is underlined on hover, for menus and lists of links. `inline` is always underlined, for links in running text. Every other `<a>` prop works too (`href`, `target`…): `target="_blank"` opens the link in a new tab.
+
+Link is a plain `<a>`. In Next.js or React Router, it reloads the page instead of using the router.
+
 ## Stack
 
 Lays its children out in a column or a row, with even space between them.
@@ -101,10 +121,10 @@ Set `data-color-scheme="light"` or `"dark"` on `<html>` (or any element). Withou
 
 ## Browser support
 
-Chrome 123, Edge 123, Firefox 128 and Safari 18, or newer. Kata UI's colors use relative colors (`oklch(from …)`) and `light-dark()`, which older browsers don't have.
+Chrome 131, Edge 131, Firefox 133 and Safari 18, or newer. Kata UI's colors use relative colors (`oklch(from …)`), including ones based on the text color (`currentColor`), and `light-dark()`, which older browsers don't have.
 
 Your app needs no setup for this. By default, build tools like Next and Vite rewrite CSS for older browsers too, which adds fallbacks Kata UI doesn't use. The colors still work. If your app only supports the browsers above, you can say so in your app's `package.json`, and your CSS ships as written, and smaller:
 
 ```json
-"browserslist": ["chrome 123", "edge 123", "firefox 128", "safari 18"]
+"browserslist": ["chrome 131", "edge 131", "firefox 133", "safari 18"]
 ```

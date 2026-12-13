@@ -1,6 +1,6 @@
 {
   "name": "@kataui/react",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Kata UI React components.",
   "license": "MIT",
   "type": "module",
@@ -16,9 +16,9 @@
     "*.css"
   ],
   "browserslist": [
-    "chrome 123",
-    "edge 123",
-    "firefox 128",
+    "chrome 131",
+    "edge 131",
+    "firefox 133",
     "safari 18"
   ],
   "exports": {
@@ -31,7 +31,7 @@
     "build": "rm -rf dist && tsc -p tsconfig.json && node scripts/copy-css.ts"
   },
   "dependencies": {
-    "@kataui/tokens": "^0.1.1"
+    "@kataui/tokens": "^0.2.0"
   },
   "peerDependencies": {
     "react": "^19.0.0"

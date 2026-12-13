@@ -4,7 +4,7 @@
   2. Semantic: named by purpose. The same in light and dark mode.
   3. Theme: what components use. Changes with light and dark mode.
 
-  To change the neutral colors in your app, override the neutral bases on :root
+  To change the neutral colors in your app, override the base colors on :root
   in your own CSS. Leave washi and sumi as they are.
     --color-neutral-warm: oklch(0.96 0.01 60);   recolors the whole warm scale
     --color-neutral-cool: oklch(0.42 0.01 250);  recolors the whole cool scale
@@ -17,7 +17,7 @@
 :root {
   /* ---------- 1. Primitive ---------- */
 
-  /* Named colors: Kata UI's own. Don't override these; override the neutral bases below.
+  /* Named colors: Kata UI's own. Don't override these; override the base colors below.
      Always OKLCH: some browsers drop the hue of very low-chroma colors
      when converting from HSL or hex, which draws them pink. */
 
@@ -28,7 +28,7 @@
      From hsl(190 2% 30%), whose lightness already sits on step 42. */
   --color-sumi: oklch(0.42 0.0034 211); /* oklch(0.42 0.0034 211) · hsl(190 2.0% 30.0%) · #4B4E4E */
 
-  /* Neutral bases. Each scale below is built from one of these.
+  /* Initial colors that the scales below are built from.
      Set --color-neutral (on :root) to use one neutral for everything.
      Left unset, warm uses washi and cool uses sumi.
      Setting --color-neutral-warm or --color-neutral-cool directly wins over --color-neutral. */
@@ -126,6 +126,9 @@
     var(--color-border-light-default),
     var(--color-border-dark-default)
   );
+
+  /* Focus rings on every component: the strong text color at 50%. */
+  --color-focus-ring: color-mix(in oklch, var(--color-foreground-strong) 50%, transparent);
 }
 
 /* Light or dark mode for a page or part of one:

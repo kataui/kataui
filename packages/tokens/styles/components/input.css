@@ -19,7 +19,7 @@
   --input-color-placeholder: var(--color-foreground-muted);
   --input-color-border-default: var(--color-border-default);
   --input-color-border-hover: var(--color-foreground-muted);
-  --input-color-focus-ring: color-mix(in oklch, var(--color-foreground-strong) 50%, transparent);
+  --input-color-focus-ring: var(--color-focus-ring);
   --input-color-disabled-background: light-dark(
     color-mix(in oklch, var(--color-foreground-muted) 6%, transparent),
     color-mix(in oklch, var(--color-foreground-muted) 8%, transparent)

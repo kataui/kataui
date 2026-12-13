@@ -5,6 +5,8 @@ export { Card } from "./components/card/Card.js";
 export type { CardProps, CardVariant } from "./components/card/Card.js";
 export { Input } from "./components/input/Input.js";
 export type { InputProps } from "./components/input/Input.js";
+export { Link } from "./components/link/Link.js";
+export type { LinkProps, LinkVariant } from "./components/link/Link.js";
 export { Stack } from "./components/stack/Stack.js";
 export type { StackDirection, StackProps } from "./components/stack/Stack.js";
 export { Textarea } from "./components/textarea/Textarea.js";

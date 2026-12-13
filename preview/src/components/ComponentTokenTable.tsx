@@ -1,3 +1,4 @@
+import { Stack } from "@kataui/react";
 import { Fragment, type ReactNode } from "react";
 import colorsCss from "../../../packages/tokens/styles/base/colors.css?raw";
 import "./ComponentTokenTable.css";
@@ -59,7 +60,7 @@ function docsName(name: string) {
 /** button.color.neutral.focus-ring → button-color-neutral-focus-ring */
 const cssName = (docs: string) => docs.replaceAll(".", "-");
 
-/** washi, sumi, the neutral bases and their scales. */
+/** washi, sumi, the base colors and their scales. */
 const isPrimitive = (name: string) =>
   /^color-(washi|sumi|neutral(-warm|-cool)?(-\d+)?)$/.test(name);
 /** Named by purpose and by the color itself: color-foreground-dark-strong. */
@@ -238,7 +239,7 @@ export function ComponentTokenTable({
   columns?: number[];
 }) {
   return (
-    <div className="block">
+    <Stack gap={0.5}>
       <h4>Tokens</h4>
       <div className="panels">
         {(["light", "dark"] as const).map((mode) => (
@@ -248,6 +249,6 @@ export function ComponentTokenTable({
           </div>
         ))}
       </div>
-    </div>
+    </Stack>
   );
 }

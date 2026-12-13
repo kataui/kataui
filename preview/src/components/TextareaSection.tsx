@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Textarea } from "@kataui/react";
+import { Stack, Textarea } from "@kataui/react";
 import { ComponentTokenTable, type TokenGroup } from "./ComponentTokenTable.tsx";
 
 const schemes = ["light", "dark"] as const;
@@ -77,12 +77,8 @@ const groups: TokenGroup[] = [
 
 export function TextareaSection() {
   return (
-    <section id="textarea">
+    <Stack gap={1.5} id="textarea">
       <h3>Textarea</h3>
-      <p className="note">
-        rows=&#123;3&#125;. Each column shows one state. The default column also responds to hover,
-        click, typing and resizing.
-      </p>
 
       <div className="panels">
         {schemes.map((scheme) => (
@@ -118,6 +114,6 @@ export function TextareaSection() {
 
       {/* Figma's Input and Textarea column widths. */}
       <ComponentTokenTable groups={groups} columns={[312, 48, 360, 300, 218]} />
-    </section>
+    </Stack>
   );
 }

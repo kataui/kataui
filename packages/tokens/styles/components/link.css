@@ -1,0 +1,21 @@
+/*
+  Link's color tokens (theme layer: they change with light and dark mode).
+  Named component first: link.color.<part>.<state>.
+
+  Link takes its color from the text around it, so its text colors start from
+  currentColor instead of a color token. Both variants share these tokens: the
+  underline is drawn in the link's own color.
+
+  To change one link color everywhere, override its token on :root:
+    --link-color-foreground-default: var(--color-foreground-strong);
+*/
+
+:root {
+  --link-color-foreground-default: currentColor;
+  /* Hover: the text color, 0.08 darker in OKLCH.
+     Figma can't calculate colors, so its link/color/foreground/hover points to
+     the closest scale steps instead: color.neutral-cool.20 in light mode,
+     color.neutral-warm.80 in dark mode. */
+  --link-color-foreground-hover: oklch(from currentColor calc(l - 0.08) c h);
+  --link-color-focus-ring: var(--color-focus-ring);
+}

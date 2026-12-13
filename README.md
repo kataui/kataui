@@ -1,6 +1,39 @@
 # Kata UI
 
-A simple, themeable design system by [Aster Lab](https://asterlab.co): CSS variables for the theme, React components on npm, and a matching Figma library.
+Kata UI is a themeable design system with matching component libraries in Figma and React.
+Built on a foundation of CSS variables, it lets you customize everything from colors and
+typography to individual component styles, with light and dark modes built in.
+
+[React components](packages/react/README.md) · [Design tokens](packages/tokens/README.md) · [Contributing](CONTRIBUTING.md)
+
+## Installation
+
+### React components
+
+In a React 19 project, install [`@kataui/react`](https://www.npmjs.com/package/@kataui/react).
+
+```bash
+npm install @kataui/react
+```
+
+This also installs `@kataui/tokens`. Components load their own styles and fonts, so you can use
+them without a separate CSS import.
+
+### Design tokens only
+
+To use Kata UI's colors and typography without React, install
+[`@kataui/tokens`](https://www.npmjs.com/package/@kataui/tokens) on its own.
+
+```bash
+npm install @kataui/tokens
+```
+
+Import the tokens at the top of your stylesheet. Your build tool needs to support imports from
+npm packages in CSS.
+
+```css
+@import "@kataui/tokens";
+```
 
 ## Preview
 

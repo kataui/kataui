@@ -3,8 +3,9 @@
   Named component first: textarea.color.<part>.<state>.
 
   Each one points to the matching Input token, so a textarea always looks like
-  an input. Override an input token and textareas follow; override a textarea
-  token to change textareas alone:
+  an input. The focus ring is the exception: it points to color.focus-ring,
+  like every component's. Override an input token and textareas follow;
+  override a textarea token to change textareas alone:
     --textarea-color-border-hover: var(--color-foreground-default);
 */
 
@@ -14,7 +15,7 @@
   --textarea-color-placeholder: var(--input-color-placeholder);
   --textarea-color-border-default: var(--input-color-border-default);
   --textarea-color-border-hover: var(--input-color-border-hover);
-  --textarea-color-focus-ring: var(--input-color-focus-ring);
+  --textarea-color-focus-ring: var(--color-focus-ring);
   --textarea-color-disabled-background: var(--input-color-disabled-background);
   --textarea-color-disabled-foreground: var(--input-color-disabled-foreground);
 }
