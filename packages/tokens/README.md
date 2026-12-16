@@ -23,24 +23,29 @@ body {
 
 ## Changing colors
 
-To change the neutral colors, override the base colors on `:root` in your own CSS. Each one recolors its whole 15-step scale:
+Kata UI uses Sand (`--color-sand`) for the neutral scale and Slate (`--color-slate`)
+for the alternate neutral scale. Each of the 17 steps keeps its base color's hue
+and chroma and sets the OKLCH lightness. For example, `--color-neutral-96` has
+96.5% lightness and `--color-neutral-alternate-24` has 24.5%.
+
+To customize both scales, override their base colors on `:root` after importing the tokens.
 
 ```css
 :root {
-  --color-neutral-warm: oklch(0.96 0.01 60);
-  --color-neutral-cool: oklch(0.42 0.01 250);
+  --color-neutral: oklch(0.965 0.01 60);
+  --color-neutral-alternate: oklch(0.245 0.01 250);
 }
 ```
 
-Or set one neutral for both scales:
+Each base now controls its own scale. To use one neutral for both, point the
+alternate at `--color-neutral`.
 
 ```css
 :root {
-  --color-neutral: oklch(0.5 0.01 250);
+  --color-neutral: oklch(0.965 0.005 250);
+  --color-neutral-alternate: var(--color-neutral);
 }
 ```
-
-Leave `--color-washi` and `--color-sumi` as they are: they're Kata UI's own named colors, and the base colors are there so you never need to change them.
 
 ## Fonts
 

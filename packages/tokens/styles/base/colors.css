@@ -1,94 +1,84 @@
 /*
-  Kata UI colors, in three layers:
-  1. Primitive: named colors and their scales. No purpose yet.
-  2. Semantic: named by purpose. The same in light and dark mode.
-  3. Theme: what components use. Changes with light and dark mode.
+  Kata UI colors have three layers.
+  1. Primitives define the named colors.
+  2. Semantic tokens define the neutral scales and their roles.
+  3. Theme tokens choose the appropriate role for each mode.
 
-  To change the neutral colors in your app, override the base colors on :root
-  in your own CSS. Leave washi and sumi as they are.
-    --color-neutral-warm: oklch(0.96 0.01 60);   recolors the whole warm scale
-    --color-neutral-cool: oklch(0.42 0.01 250);  recolors the whole cool scale
-    --color-neutral: oklch(0.5 0.01 250);        one neutral for both scales
+  Override --color-neutral and --color-neutral-alternate on :root to change
+  the two scales. To use a single scale, set --color-neutral-alternate
+  to var(--color-neutral).
 
-  The comment after each primitive color is its default value as OKLCH · HSL · hex.
-  scripts/colors.ts writes them: run `npm run colors` after changing a color.
+  Run `npm run colors` to refresh the OKLCH, HSL and hex comments.
 */
 
 :root {
   /* ---------- 1. Primitive ---------- */
 
-  /* Named colors: Kata UI's own. Don't override these; override the base colors below.
-     Always OKLCH: some browsers drop the hue of very low-chroma colors
-     when converting from HSL or hex, which draws them pink. */
-
-  /* washi: warm paper.
-     From hsl(40 12% 96%), with its lightness moved to the nearest step (96). */
-  --color-washi: oklch(0.96 0.0023 85); /* oklch(0.96 0.0023 85) · hsl(40 8.6% 94.6%) · #F2F2F0 */
-  /* sumi: cool ink.
-     From hsl(190 2% 30%), whose lightness already sits on step 42. */
-  --color-sumi: oklch(0.42 0.0034 211); /* oklch(0.42 0.0034 211) · hsl(190 2.0% 30.0%) · #4B4E4E */
-
-  /* Initial colors that the scales below are built from.
-     Set --color-neutral (on :root) to use one neutral for everything.
-     Left unset, warm uses washi and cool uses sumi.
-     Setting --color-neutral-warm or --color-neutral-cool directly wins over --color-neutral. */
-  --color-neutral-warm: var(--color-neutral, var(--color-washi)); /* oklch(0.96 0.0023 85) · hsl(40 8.6% 94.6%) · #F2F2F0 */
-  --color-neutral-cool: var(--color-neutral, var(--color-sumi)); /* oklch(0.42 0.0034 211) · hsl(190 2.0% 30.0%) · #4B4E4E */
-
-  /* Scales. The step number is the OKLCH lightness × 100: lower is darker.
-     Each step keeps its base's chroma and hue. */
-  --color-neutral-warm-99: oklch(from var(--color-neutral-warm) 0.99 c h); /* oklch(0.99 0.0023 85) · hsl(40 31.5% 98.5%) · #FCFCFA */
-  --color-neutral-warm-96: oklch(from var(--color-neutral-warm) 0.96 c h); /* oklch(0.96 0.0023 85) · hsl(40 8.6% 94.6%) · #F2F2F0 */
-  --color-neutral-warm-92: oklch(from var(--color-neutral-warm) 0.92 c h); /* oklch(0.92 0.0023 85) · hsl(40 4.4% 89.4%) · #E5E4E3 */
-  --color-neutral-warm-86: oklch(from var(--color-neutral-warm) 0.86 c h); /* oklch(0.86 0.0023 85) · hsl(40 2.5% 81.7%) · #D1D1CF */
-  --color-neutral-warm-80: oklch(from var(--color-neutral-warm) 0.8 c h); /* oklch(0.8 0.0023 85) · hsl(40 1.7% 74.1%) · #BEBDBC */
-  --color-neutral-warm-72: oklch(from var(--color-neutral-warm) 0.72 c h); /* oklch(0.72 0.0023 85) · hsl(40 1.2% 64.3%) · #A5A4A3 */
-  --color-neutral-warm-64: oklch(from var(--color-neutral-warm) 0.64 c h); /* oklch(0.64 0.0023 85) · hsl(40 0.9% 54.7%) · #8D8C8A */
-  --color-neutral-warm-56: oklch(from var(--color-neutral-warm) 0.56 c h); /* oklch(0.56 0.0023 85) · hsl(40 0.9% 45.4%) · #757473 */
-  --color-neutral-warm-48: oklch(from var(--color-neutral-warm) 0.48 c h); /* oklch(0.48 0.0023 85) · hsl(40 1.1% 36.5%) · #5E5D5C */
-  --color-neutral-warm-42: oklch(from var(--color-neutral-warm) 0.42 c h); /* oklch(0.42 0.0023 85) · hsl(40 1.3% 30.0%) · #4E4D4C */
-  --color-neutral-warm-36: oklch(from var(--color-neutral-warm) 0.36 c h); /* oklch(0.36 0.0023 85) · hsl(40 1.5% 23.8%) · #3E3D3C */
-  --color-neutral-warm-30: oklch(from var(--color-neutral-warm) 0.3 c h); /* oklch(0.3 0.0023 85) · hsl(40 2.0% 17.8%) · #2E2E2C */
-  --color-neutral-warm-25: oklch(from var(--color-neutral-warm) 0.25 c h); /* oklch(0.25 0.0023 85) · hsl(40 2.6% 13.0%) · #222120 */
-  --color-neutral-warm-20: oklch(from var(--color-neutral-warm) 0.2 c h); /* oklch(0.2 0.0023 85) · hsl(40 3.7% 8.5%) · #161615 */
-  --color-neutral-warm-15: oklch(from var(--color-neutral-warm) 0.15 c h); /* oklch(0.15 0.0023 85) · hsl(40 7.0% 4.2%) · #0C0B0A */
-
-  --color-neutral-cool-99: oklch(from var(--color-neutral-cool) 0.99 c h); /* oklch(0.99 0.0034 211) · hsl(190 48.1% 98.5%) · #F9FCFD */
-  --color-neutral-cool-96: oklch(from var(--color-neutral-cool) 0.96 c h); /* oklch(0.96 0.0034 211) · hsl(190 13.3% 94.6%) · #EFF2F3 */
-  --color-neutral-cool-92: oklch(from var(--color-neutral-cool) 0.92 c h); /* oklch(0.92 0.0034 211) · hsl(190 6.7% 89.4%) · #E2E5E6 */
-  --color-neutral-cool-86: oklch(from var(--color-neutral-cool) 0.86 c h); /* oklch(0.86 0.0034 211) · hsl(190 3.8% 81.7%) · #CED1D2 */
-  --color-neutral-cool-80: oklch(from var(--color-neutral-cool) 0.8 c h); /* oklch(0.8 0.0034 211) · hsl(190 2.7% 74.1%) · #BBBEBF */
-  --color-neutral-cool-72: oklch(from var(--color-neutral-cool) 0.72 c h); /* oklch(0.72 0.0034 211) · hsl(190 1.9% 64.3%) · #A2A5A6 */
-  --color-neutral-cool-64: oklch(from var(--color-neutral-cool) 0.64 c h); /* oklch(0.64 0.0034 211) · hsl(190 1.4% 54.7%) · #8A8D8D */
-  --color-neutral-cool-56: oklch(from var(--color-neutral-cool) 0.56 c h); /* oklch(0.56 0.0034 211) · hsl(190 1.4% 45.4%) · #727575 */
-  --color-neutral-cool-48: oklch(from var(--color-neutral-cool) 0.48 c h); /* oklch(0.48 0.0034 211) · hsl(190 1.7% 36.5%) · #5B5E5F */
-  --color-neutral-cool-42: oklch(from var(--color-neutral-cool) 0.42 c h); /* oklch(0.42 0.0034 211) · hsl(190 2.0% 30.0%) · #4B4E4E */
-  --color-neutral-cool-36: oklch(from var(--color-neutral-cool) 0.36 c h); /* oklch(0.36 0.0034 211) · hsl(190 2.4% 23.8%) · #3B3E3E */
-  --color-neutral-cool-30: oklch(from var(--color-neutral-cool) 0.3 c h); /* oklch(0.3 0.0034 211) · hsl(190 3.1% 17.8%) · #2C2E2F */
-  --color-neutral-cool-25: oklch(from var(--color-neutral-cool) 0.25 c h); /* oklch(0.25 0.0034 211) · hsl(190 4.0% 13.0%) · #202222 */
-  --color-neutral-cool-20: oklch(from var(--color-neutral-cool) 0.2 c h); /* oklch(0.2 0.0034 211) · hsl(190 5.8% 8.5%) · #141617 */
-  --color-neutral-cool-15: oklch(from var(--color-neutral-cool) 0.15 c h); /* oklch(0.15 0.0034 211) · hsl(190 11.0% 4.2%) · #0A0C0C */
+  /* Keep the very low chroma and the hue explicit in OKLCH. */
+  --color-sand: oklch(0.965 0.002 88); /* oklch(0.965 0.002 88) · hsl(42 8.3% 95.2%) · #F4F3F2 */
+  --color-slate: oklch(0.245 0.003 215); /* oklch(0.245 0.003 215) · hsl(192 3.7% 12.6%) · #1F2121 */
 
   /* ---------- 2. Semantic ---------- */
 
-  /* "light" and "dark" describe the color itself, not the mode:
-     a light background, light text (for dark backgrounds), and so on. */
-  --color-background-light-raised: var(--color-neutral-warm-99);
-  --color-background-light-default: var(--color-neutral-warm-96);
-  --color-background-light-sunken: var(--color-neutral-warm-92);
-  --color-background-dark-raised: var(--color-neutral-cool-25);
-  --color-background-dark-default: var(--color-neutral-cool-20);
-  --color-background-dark-sunken: var(--color-neutral-cool-15);
+  --color-neutral: var(--color-sand); /* oklch(0.965 0.002 88) · hsl(42 8.3% 95.2%) · #F4F3F2 */
+  --color-neutral-alternate: var(--color-slate); /* oklch(0.245 0.003 215) · hsl(192 3.7% 12.6%) · #1F2121 */
 
-  --color-foreground-light-strong: var(--color-neutral-warm-99);
-  --color-foreground-light-default: var(--color-neutral-warm-86);
-  --color-foreground-light-muted: var(--color-neutral-warm-64);
-  --color-foreground-dark-strong: var(--color-neutral-cool-15);
-  --color-foreground-dark-default: var(--color-neutral-cool-30);
-  --color-foreground-dark-muted: var(--color-neutral-cool-48);
+  /* Each scale keeps its base's chroma and hue. The step is the whole
+     part of the lightness percentage, so 99 means 99.5% and 20 means 20.5%. */
+  --color-neutral-99: oklch(from var(--color-neutral) 0.995 c h); /* oklch(0.995 0.002 88) · hsl(42 48.0% 99.2%) · #FEFDFC */
+  --color-neutral-96: oklch(from var(--color-neutral) 0.965 c h); /* oklch(0.965 0.002 88) · hsl(42 8.3% 95.2%) · #F4F3F2 */
+  --color-neutral-93: oklch(from var(--color-neutral) 0.935 c h); /* oklch(0.935 0.002 88) · hsl(42 4.5% 91.3%) · #EAE9E8 */
+  --color-neutral-90: oklch(from var(--color-neutral) 0.905 c h); /* oklch(0.905 0.002 88) · hsl(42 3.1% 87.5%) · #E0DFDE */
+  --color-neutral-84: oklch(from var(--color-neutral) 0.845 c h); /* oklch(0.845 0.002 88) · hsl(42 1.9% 79.8%) · #CCCCCB */
+  --color-neutral-78: oklch(from var(--color-neutral) 0.785 c h); /* oklch(0.785 0.002 88) · hsl(42 1.4% 72.3%) · #B9B9B7 */
+  --color-neutral-72: oklch(from var(--color-neutral) 0.725 c h); /* oklch(0.725 0.002 88) · hsl(42 1.0% 64.9%) · #A6A6A5 */
+  --color-neutral-66: oklch(from var(--color-neutral) 0.665 c h); /* oklch(0.665 0.002 88) · hsl(42 0.9% 57.7%) · #949492 */
+  --color-neutral-60: oklch(from var(--color-neutral) 0.605 c h); /* oklch(0.605 0.002 88) · hsl(42 0.7% 50.6%) · #828280 */
+  --color-neutral-54: oklch(from var(--color-neutral) 0.545 c h); /* oklch(0.545 0.002 88) · hsl(42 0.8% 43.8%) · #70706F */
+  --color-neutral-48: oklch(from var(--color-neutral) 0.485 c h); /* oklch(0.485 0.002 88) · hsl(42 0.9% 37.1%) · #5F5F5E */
+  --color-neutral-42: oklch(from var(--color-neutral) 0.425 c h); /* oklch(0.425 0.002 88) · hsl(42 1.1% 30.6%) · #4F4E4D */
+  --color-neutral-36: oklch(from var(--color-neutral) 0.365 c h); /* oklch(0.365 0.002 88) · hsl(42 1.3% 24.3%) · #3F3E3D */
+  --color-neutral-32: oklch(from var(--color-neutral) 0.325 c h); /* oklch(0.325 0.002 88) · hsl(42 1.5% 20.3%) · #343433 */
+  --color-neutral-28: oklch(from var(--color-neutral) 0.285 c h); /* oklch(0.285 0.002 88) · hsl(42 1.8% 16.3%) · #2A2A29 */
+  --color-neutral-24: oklch(from var(--color-neutral) 0.245 c h); /* oklch(0.245 0.002 88) · hsl(42 2.2% 12.6%) · #21201F */
+  --color-neutral-20: oklch(from var(--color-neutral) 0.205 c h); /* oklch(0.205 0.002 88) · hsl(42 3.0% 8.9%) · #171716 */
 
-  --color-border-light-default: var(--color-neutral-warm-80);
-  --color-border-dark-default: var(--color-neutral-cool-36);
+  --color-neutral-alternate-99: oklch(from var(--color-neutral-alternate) 0.995 c h); /* oklch(0.995 0.003 215) · hsl(192 82.2% 99.2%) · #FBFEFF */
+  --color-neutral-alternate-96: oklch(from var(--color-neutral-alternate) 0.965 c h); /* oklch(0.965 0.003 215) · hsl(192 13.9% 95.3%) · #F1F4F5 */
+  --color-neutral-alternate-93: oklch(from var(--color-neutral-alternate) 0.935 c h); /* oklch(0.935 0.003 215) · hsl(192 7.6% 91.4%) · #E7EAEB */
+  --color-neutral-alternate-90: oklch(from var(--color-neutral-alternate) 0.905 c h); /* oklch(0.905 0.003 215) · hsl(192 5.2% 87.5%) · #DDE0E1 */
+  --color-neutral-alternate-84: oklch(from var(--color-neutral-alternate) 0.845 c h); /* oklch(0.845 0.003 215) · hsl(192 3.2% 79.8%) · #CACDCD */
+  --color-neutral-alternate-78: oklch(from var(--color-neutral-alternate) 0.785 c h); /* oklch(0.785 0.003 215) · hsl(192 2.3% 72.3%) · #B7B9BA */
+  --color-neutral-alternate-72: oklch(from var(--color-neutral-alternate) 0.725 c h); /* oklch(0.725 0.003 215) · hsl(192 1.8% 64.9%) · #A4A7A7 */
+  --color-neutral-alternate-66: oklch(from var(--color-neutral-alternate) 0.665 c h); /* oklch(0.665 0.003 215) · hsl(192 1.4% 57.7%) · #929495 */
+  --color-neutral-alternate-60: oklch(from var(--color-neutral-alternate) 0.605 c h); /* oklch(0.605 0.003 215) · hsl(192 1.2% 50.7%) · #808283 */
+  --color-neutral-alternate-54: oklch(from var(--color-neutral-alternate) 0.545 c h); /* oklch(0.545 0.003 215) · hsl(192 1.3% 43.8%) · #6E7071 */
+  --color-neutral-alternate-48: oklch(from var(--color-neutral-alternate) 0.485 c h); /* oklch(0.485 0.003 215) · hsl(192 1.5% 37.1%) · #5D5F60 */
+  --color-neutral-alternate-42: oklch(from var(--color-neutral-alternate) 0.425 c h); /* oklch(0.425 0.003 215) · hsl(192 1.8% 30.6%) · #4D4F4F */
+  --color-neutral-alternate-36: oklch(from var(--color-neutral-alternate) 0.365 c h); /* oklch(0.365 0.003 215) · hsl(192 2.1% 24.3%) · #3D3F3F */
+  --color-neutral-alternate-32: oklch(from var(--color-neutral-alternate) 0.325 c h); /* oklch(0.325 0.003 215) · hsl(192 2.5% 20.3%) · #323435 */
+  --color-neutral-alternate-28: oklch(from var(--color-neutral-alternate) 0.285 c h); /* oklch(0.285 0.003 215) · hsl(192 3.0% 16.4%) · #282A2B */
+  --color-neutral-alternate-24: oklch(from var(--color-neutral-alternate) 0.245 c h); /* oklch(0.245 0.003 215) · hsl(192 3.7% 12.6%) · #1F2121 */
+  --color-neutral-alternate-20: oklch(from var(--color-neutral-alternate) 0.205 c h); /* oklch(0.205 0.003 215) · hsl(192 5.0% 8.9%) · #161718 */
+
+  /* Light and dark describe the color itself. For example, dark text
+     is used on a light background. */
+  --color-background-light-raised: var(--color-neutral-99);
+  --color-background-light-default: var(--color-neutral-96);
+  --color-background-light-sunken: var(--color-neutral-93);
+  --color-background-dark-raised: var(--color-neutral-alternate-28);
+  --color-background-dark-default: var(--color-neutral-alternate-24);
+  --color-background-dark-sunken: var(--color-neutral-alternate-20);
+
+  --color-foreground-light-strong: var(--color-neutral-99);
+  --color-foreground-light-default: var(--color-neutral-84);
+  --color-foreground-light-muted: var(--color-neutral-72);
+  --color-foreground-dark-strong: var(--color-neutral-alternate-20);
+  --color-foreground-dark-default: var(--color-neutral-alternate-36);
+  --color-foreground-dark-muted: var(--color-neutral-alternate-48);
+
+  --color-border-light-default: var(--color-neutral-90);
+  --color-border-dark-default: var(--color-neutral-alternate-32);
 
   /* ---------- 3. Theme ---------- */
 

@@ -1,12 +1,11 @@
 /*
-  Writes the comment after each primitive color in styles/base/colors.css:
-    --color-neutral-warm-80: oklch(from var(--color-neutral-warm) 0.8 c h); /* oklch(0.8 0.005 85) · hsl(40 3.7% 73.9%) · #BFBDBA *\/
+  Writes the default OKLCH, HSL and hex values for the primitives, neutral
+  aliases and scale steps in styles/base/colors.css.
 
   Run:   npm run colors          rewrites the comments
          npm run colors:check    fails if they're out of date
 
-  It only touches declarations in the "1. Primitive" section, and understands the
-  three forms used there: oklch(L C H), var(--a, fallback) and oklch(from var(--a) L c h).
+  Handles oklch(L C H), var(--a) with an optional fallback and oklch(from var(--a) L c h).
 */
 import { readFileSync, writeFileSync } from "node:fs";
 import { formatAll, type Oklch } from "./color-formats.ts";
@@ -67,13 +66,14 @@ let inPrimitive = false;
 const output = lines.map((line, i) => {
   if (line.includes("1. Primitive")) inPrimitive = true;
   if (line.includes("2. Semantic")) inPrimitive = false;
+  const isNeutral = /^\s*--color-neutral(?:-alternate)?(?:-\d+)?:/.test(line);
+  if (inComment[i] || (!inPrimitive && !isNeutral)) return line;
+
   const match = declaration.exec(line);
-  if (inPrimitive && !inComment[i] && !match && /^\s*--[\w-]+:/.test(line)) {
-    throw new Error(
-      `Keep each primitive color on one line, so its comment can be written:\n${line}`,
-    );
+  if (!match && /^\s*--[\w-]+:/.test(line)) {
+    throw new Error(`Keep each color on one line, so its comment can be written:\n${line}`);
   }
-  if (!inPrimitive || !match || inComment[i]) return line;
+  if (!match) return line;
 
   const [, indent, name, value] = match;
   const color = resolve(value!.trim());

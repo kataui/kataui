@@ -57,9 +57,13 @@ Colors have three layers. Here's how an outline button gets its text color in li
 
 | Layer     | What it does                                | Example                          |
 | --------- | ------------------------------------------- | -------------------------------- |
-| Primitive | Defines a color on a scale.                 | `--color-neutral-cool-15`        |
-| Semantic  | Assigns that color to dark, prominent text. | `--color-foreground-dark-strong` |
+| Primitive | Defines a named color.                      | `--color-slate`                  |
+| Semantic  | Uses a neutral scale step for strong text.  | `--color-foreground-dark-strong` |
 | Theme     | Picks the right color for the current mode. | `--color-foreground-strong`      |
+
+The semantic token `--color-neutral-alternate` defaults to Slate. Its 17 steps
+keep Slate's chroma and hue. For example, `--color-neutral-alternate-20` sets
+lightness to 20.5% and supplies `--color-foreground-dark-strong`.
 
 Component tokens belong to the theme layer. In [button.css](packages/tokens/styles/components/button.css),
 `--button-color-neutral-outline-foreground` points to `--color-foreground-strong`. This lets an
@@ -70,8 +74,8 @@ define them in `packages/tokens/styles/components/<name>.css` and import the fil
 [styles/index.css](packages/tokens/styles/index.css). Use `light-dark()` when you need to
 choose between two values by mode.
 
-Keep each primitive color declaration on one line. After editing a primitive, run
-`npm run colors` from the repository root to refresh the OKLCH, HSL, and hex comments.
+Keep each primitive, neutral alias and scale step on one line. After editing these
+colors, run `npm run colors` from the repository root to refresh the OKLCH, HSL, and hex comments.
 
 ## Components
 

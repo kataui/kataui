@@ -42,11 +42,11 @@ for (const css of [colorsCss, ...Object.values(componentCss)]) {
   }
 }
 
-/** --color-neutral-cool-15 (without the dashes) → --color-neutral-cool-15 for var(). */
+/** color-neutral-alternate-20 → --color-neutral-alternate-20 for var(). */
 const cssVariable = (name: string) => `--${name}`;
 
 // Hyphens that belong inside one name segment, so they stay hyphens in the docs name.
-const compounds = ["neutral-warm", "neutral-cool", "focus-ring"];
+const compounds = ["neutral-alternate", "focus-ring"];
 
 /** button-color-neutral-focus-ring → button.color.neutral.focus-ring */
 function docsName(name: string) {
@@ -60,12 +60,11 @@ function docsName(name: string) {
 /** button.color.neutral.focus-ring → button-color-neutral-focus-ring */
 const cssName = (docs: string) => docs.replaceAll(".", "-");
 
-/** washi, sumi, the base colors and their scales. */
-const isPrimitive = (name: string) =>
-  /^color-(washi|sumi|neutral(-warm|-cool)?(-\d+)?)$/.test(name);
-/** Named by purpose and by the color itself: color-foreground-dark-strong. */
+/** The two named colors used by the neutral scales. */
+const isPrimitive = (name: string) => /^color-(sand|slate)$/.test(name);
+/** Neutral aliases, their scale steps and the roles that use them. */
 const isSemantic = (name: string) =>
-  /^color-(background|foreground|border)-(light|dark)-/.test(name);
+  /^color-(neutral(-|$)|(background|foreground|border)-(light|dark)-)/.test(name);
 
 /** Splits "a, f(b, c), d" at its top-level commas. */
 function splitArguments(text: string) {
@@ -97,6 +96,8 @@ function step(value: string, mode: Mode): { next?: string; percent?: string } {
   }
   const mix = /^color-mix\(in oklch, var\(--([\w-]+)\) ([\d.]+%), transparent\)$/.exec(value);
   if (mix) return { next: mix[1], percent: mix[2] };
+  const scale = /^oklch\(from var\(--([\w-]+)\) [\d.]+ c h\)$/.exec(value);
+  if (scale) return { next: scale[1] };
   const reference = /^var\(--([\w-]+)\)$/.exec(value);
   if (reference) return { next: reference[1] };
   return {};
@@ -105,40 +106,37 @@ function step(value: string, mode: Mode): { next?: string; percent?: string } {
 /**
   Follows a theme token down to its primitive, in one mode:
   button.color.neutral.outline.foreground → color.foreground.strong
-  → color.foreground.dark.strong → color.neutral-cool.15
+  → color.foreground.dark.strong → color.neutral-alternate.20
+  → color.neutral-alternate → color.slate
 */
 function resolve(token: string, mode: Mode) {
   const theme: string[] = [];
-  let semantic = "";
+  const semantic: string[] = [];
   let primitive = "";
   let name: string | undefined = cssName(token);
 
   while (name) {
     const value = declarations.get(name);
-    if (isPrimitive(name)) {
-      primitive = docsName(name);
-      break;
-    }
-    if (isSemantic(name)) {
-      semantic = docsName(name);
-    }
     if (value === undefined) {
       theme.push(`${docsName(name)} (not found)`);
       break;
     }
-    const { next, percent } = step(value, mode);
-    if (!isSemantic(name)) {
-      theme.push(percent ? `${docsName(name)} at ${percent}` : docsName(name));
+    if (isPrimitive(name)) {
+      primitive = docsName(name);
+      break;
     }
+    const { next, percent } = step(value, mode);
+    const layer = isSemantic(name) ? semantic : theme;
+    layer.push(percent ? `${docsName(name)} at ${percent}` : docsName(name));
     if (!next) {
       // A value this table doesn't know how to read: show it as it is.
-      theme.push(value);
+      layer.push(value);
       break;
     }
     name = next;
   }
 
-  return { theme: theme.join(" → "), semantic, primitive };
+  return { theme: theme.join(" → "), semantic: semantic.join(" → "), primitive };
 }
 
 // ---------- The table ----------
@@ -166,7 +164,7 @@ function Name({ children }: { children: string }) {
   Theme, Semantic, Primitive. Shown as shares of the table's width.
   Button's are the default; Input, Textarea and Card have a wider Example column.
 */
-const buttonColumns = [160, 48, 440, 260, 330];
+const buttonColumns = [160, 48, 440, 412, 178];
 
 function TokenTable({
   groups,

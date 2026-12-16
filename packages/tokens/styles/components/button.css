@@ -4,7 +4,7 @@
   Each value is either one token, or light-dark(light mode, dark mode).
 
   To change one button color everywhere, override its token on :root:
-    --button-color-neutral-solid-background-default: var(--color-neutral-cool-30);
+    --button-color-neutral-solid-background-default: var(--color-neutral-alternate-32);
   Or only inside part of a page, on a class:
     .checkout { --button-color-neutral-solid-background-default: … }
 */

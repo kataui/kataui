@@ -4,13 +4,13 @@ import "./ColorTokenTable.css";
 
 type Formats = { oklch: string; hsl: string; hex: string };
 
-/** color.neutral-warm.99 → --color-neutral-warm-99 */
+/** color.neutral-alternate.99 → --color-neutral-alternate-99 */
 function cssVariable(token: string) {
   return `--${token.replaceAll(".", "-")}`;
 }
 
 /*
-  Takes token names as Figma and the docs write them: color.neutral-warm.99.
+  Takes token names such as color.neutral.99 as written in Figma and the docs.
   Shows colors with their OKLCH · HSL · hex values, read from the page itself:
   each swatch is painted with its token, then the browser says what color it
   ended up as. So the numbers are always the live ones, including overrides.

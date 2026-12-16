@@ -1,11 +1,12 @@
 import { Stack } from "@kataui/react";
+import colorsCss from "../../../packages/tokens/styles/base/colors.css?raw";
 import { ColorTokenTable } from "./ColorTokenTable.tsx";
 
-const steps = [99, 96, 92, 86, 80, 72, 64, 56, 48, 42, 36, 30, 25, 20, 15];
-const bases = ["color.neutral-warm", "color.neutral-cool"];
+// Both scales use the same steps, in the order declared in colors.css.
+const steps = Array.from(colorsCss.matchAll(/^\s*--color-neutral-(\d+):/gm), ([, step]) => step);
 const scales = [
-  { title: "Warm scale", tokens: steps.map((step) => `color.neutral-warm.${step}`) },
-  { title: "Cool scale", tokens: steps.map((step) => `color.neutral-cool.${step}`) },
+  { title: "Neutral scale", base: "color.neutral" },
+  { title: "Alternate neutral scale", base: "color.neutral-alternate" },
 ];
 
 export function ColorTokenSection() {
@@ -13,16 +14,23 @@ export function ColorTokenSection() {
     <Stack gap={1.5} id="colors">
       <Stack gap={0.5}>
         <h3>Colors</h3>
-        <h4>Base colors</h4>
-        <p>Initial colors that the scales below are built from.</p>
+        <h4>Primitive colors</h4>
+        <ColorTokenTable tokens={["color.sand", "color.slate"]} />
       </Stack>
 
-      <ColorTokenTable tokens={bases} />
+      <Stack gap={0.5}>
+        <h4>Base colors</h4>
+        <p>
+          Each scale keeps its base color’s chroma and hue. Step 96, for example, has 96.5% OKLCH
+          lightness.
+        </p>
+        <ColorTokenTable tokens={scales.map((scale) => scale.base)} />
+      </Stack>
 
       {scales.map((scale) => (
-        <Stack gap={0.5} key={scale.title}>
+        <Stack gap={0.5} key={scale.base}>
           <h4>{scale.title}</h4>
-          <ColorTokenTable tokens={scale.tokens} />
+          <ColorTokenTable tokens={steps.map((step) => `${scale.base}.${step}`)} />
         </Stack>
       ))}
     </Stack>

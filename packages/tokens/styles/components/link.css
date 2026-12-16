@@ -12,10 +12,9 @@
 
 :root {
   --link-color-foreground-default: currentColor;
-  /* Hover: the text color, 0.08 darker in OKLCH.
-     Figma can't calculate colors, so its link/color/foreground/hover points to
-     the closest scale steps instead: color.neutral-cool.20 in light mode,
-     color.neutral-warm.80 in dark mode. */
+  /* Hover reduces OKLCH lightness by 0.08. For the default text colors,
+     the closest Figma steps are color.neutral-alternate.28 in light mode
+     and color.neutral.78 in dark mode. */
   --link-color-foreground-hover: oklch(from currentColor calc(l - 0.08) c h);
   --link-color-focus-ring: var(--color-focus-ring);
 }
