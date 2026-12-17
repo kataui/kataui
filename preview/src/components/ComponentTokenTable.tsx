@@ -1,6 +1,7 @@
 import { Stack } from "@kataui/react";
 import { Fragment, type ReactNode } from "react";
 import colorsCss from "../../../packages/tokens/styles/base/colors.css?raw";
+import { PreviewTable } from "./PreviewTable.tsx";
 import "./ComponentTokenTable.css";
 
 /*
@@ -177,7 +178,7 @@ function TokenTable({
 }) {
   const total = columns.reduce((sum, width) => sum + width, 0);
   return (
-    <table className="component-token-table">
+    <PreviewTable className="component-token-table">
       <colgroup>
         {columns.map((width, index) => (
           <col key={index} style={{ width: `${(width / total) * 100}%` }} />
@@ -224,7 +225,7 @@ function TokenTable({
           })}
         </tbody>
       ))}
-    </table>
+    </PreviewTable>
   );
 }
 

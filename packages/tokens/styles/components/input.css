@@ -13,13 +13,13 @@
 :root {
   --input-color-background: light-dark(
     color-mix(in oklch, var(--color-foreground-strong) 8%, transparent),
-    color-mix(in oklch, var(--color-background-dark-sunken) 60%, transparent)
+    color-mix(in oklch, var(--color-neutral-alternate-20) 60%, transparent)
   );
   --input-color-foreground: var(--color-foreground-strong);
   --input-color-placeholder: var(--color-foreground-muted);
   --input-color-border-default: var(--color-border-default);
   --input-color-border-hover: var(--color-foreground-muted);
-  --input-color-focus-ring: var(--color-focus-ring);
+  --input-color-focus-ring: var(--color-focus-ring-default);
   --input-color-disabled-background: light-dark(
     color-mix(in oklch, var(--color-foreground-muted) 6%, transparent),
     color-mix(in oklch, var(--color-foreground-muted) 8%, transparent)

@@ -1,11 +1,17 @@
+.page-sidebar,
 .page-side-nav {
-  align-self: start;
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   font-size: var(--font-size-small);
   gap: 1.625rem;
+}
+
+.page-sidebar {
+  align-self: start;
   padding: 2rem 0;
+}
+
+.page-sidebar[data-sticky] {
   position: sticky;
   top: 0;
 }
@@ -42,11 +48,145 @@
 }
 
 .page-side-nav-link {
+  align-items: center;
+  border-radius: 0.25rem;
   color: var(--color-foreground-default);
+  display: flex;
+  margin-inline: -0.5rem;
+  padding-inline: 0.5rem;
   text-decoration: none;
+}
+
+.page-sidebar .page-side-nav-link {
+  margin-block: -0.1875rem;
+  padding-block: 0.1875rem;
+}
+
+.page-side-nav-link[aria-current="location"] {
+  background: color-mix(in oklch, var(--color-foreground-strong) 9%, transparent);
+  color: var(--color-foreground-strong);
+  font-weight: 600;
 }
 
 .page-side-nav-link:hover {
   color: var(--color-foreground-strong);
   text-decoration: underline;
+}
+
+.page-mobile-bar {
+  display: none;
+}
+
+@media (max-width: 54rem) {
+  .page-sidebar {
+    display: none;
+  }
+
+  .page-mobile-bar {
+    align-items: center;
+    background: var(--color-background-default);
+    border-bottom: 1px solid var(--color-border-default);
+    box-sizing: border-box;
+    display: flex;
+    gap: 0.25rem;
+    height: var(--preview-bar-height);
+    padding-inline: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  .page-mobile-bar button {
+    background: transparent;
+    border: 0;
+    border-radius: 0.25rem;
+    color: var(--color-foreground-strong);
+    cursor: pointer;
+    display: grid;
+    height: 2.75rem;
+    margin-inline-start: -0.625rem;
+    place-items: center;
+    width: 2.75rem;
+  }
+
+  .page-mobile-bar svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 1.75;
+  }
+
+  html:has(.page-drawer[open]) {
+    overflow: hidden;
+  }
+
+  .page-drawer {
+    background: var(--color-background-default);
+    border: 0;
+    color: var(--color-foreground-default);
+    height: 100dvh;
+    margin: 0 auto 0 0;
+    max-height: none;
+    max-width: none;
+    overscroll-behavior: contain;
+    padding: 0;
+    scroll-padding-block: calc(var(--preview-bar-height) + 0.5rem) 0.5rem;
+    width: min(20rem, 90vw);
+  }
+
+  .page-drawer::backdrop {
+    background: color-mix(in oklch, var(--color-neutral-alternate-20) 50%, transparent);
+  }
+
+  /* Only clicks outside this panel land on the dialog's backdrop. */
+  .page-drawer-panel {
+    min-height: 100%;
+  }
+
+  .page-side-nav {
+    font-size: 1rem;
+    padding: 1.5rem 1rem max(1.5rem, env(safe-area-inset-bottom));
+  }
+
+  .page-side-nav-list {
+    gap: 0;
+  }
+
+  .page-side-nav-link {
+    min-height: 2.75rem;
+  }
+
+  .page-mobile-bar button:active,
+  .page-side-nav-link:active {
+    background: color-mix(in oklch, currentColor 8%, transparent);
+  }
+}
+
+@media (max-width: 54rem) and (prefers-reduced-motion: no-preference) {
+  .page-drawer,
+  .page-drawer::backdrop {
+    transition:
+      translate 200ms ease-out,
+      opacity 200ms ease-out,
+      display 200ms allow-discrete,
+      overlay 200ms allow-discrete;
+  }
+
+  .page-drawer:not([open]) {
+    translate: -100% 0;
+  }
+
+  .page-drawer:not([open])::backdrop {
+    opacity: 0;
+  }
+
+  @starting-style {
+    .page-drawer[open] {
+      translate: -100% 0;
+    }
+
+    .page-drawer[open]::backdrop {
+      opacity: 0;
+    }
+  }
 }

@@ -15,7 +15,7 @@
   --textarea-color-placeholder: var(--input-color-placeholder);
   --textarea-color-border-default: var(--input-color-border-default);
   --textarea-color-border-hover: var(--input-color-border-hover);
-  --textarea-color-focus-ring: var(--color-focus-ring);
+  --textarea-color-focus-ring: var(--color-focus-ring-default);
   --textarea-color-disabled-background: var(--input-color-disabled-background);
   --textarea-color-disabled-foreground: var(--input-color-disabled-foreground);
 }

@@ -1,6 +1,6 @@
 {
   "name": "@kataui/tokens",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Kata UI design tokens as plain CSS variables: colors and fonts.",
   "license": "MIT",
   "type": "module",

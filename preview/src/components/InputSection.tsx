@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Input, Stack } from "@kataui/react";
 import { ComponentTokenTable, type TokenGroup } from "./ComponentTokenTable.tsx";
+import { PreviewTable } from "./PreviewTable.tsx";
 
 const schemes = ["light", "dark"] as const;
 const contents = ["empty", "filled"] as const;
@@ -84,7 +85,7 @@ export function InputSection() {
         {schemes.map((scheme) => (
           <div key={scheme} className="panel" data-color-scheme={scheme}>
             <h5>{scheme === "light" ? "Light mode" : "Dark mode"}</h5>
-            <table>
+            <PreviewTable>
               <thead>
                 <tr>
                   <th>content</th>
@@ -107,7 +108,7 @@ export function InputSection() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </PreviewTable>
           </div>
         ))}
       </div>

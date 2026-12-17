@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Link, type LinkVariant, Stack } from "@kataui/react";
 import { ComponentTokenTable, type TokenGroup } from "./ComponentTokenTable.tsx";
+import { PreviewTable } from "./PreviewTable.tsx";
 
 // nav first: it's the default. Same order as Figma.
 const variants: LinkVariant[] = ["nav", "inline"];
@@ -55,7 +56,7 @@ export function LinkSection() {
         {schemes.map((scheme) => (
           <div key={scheme} className="panel" data-color-scheme={scheme}>
             <h5>{scheme === "light" ? "Light mode" : "Dark mode"}</h5>
-            <table>
+            <PreviewTable>
               <thead>
                 <tr>
                   <th>variant</th>
@@ -80,7 +81,7 @@ export function LinkSection() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </PreviewTable>
           </div>
         ))}
       </div>

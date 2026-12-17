@@ -19,11 +19,7 @@ export function ColorTokenSection() {
       </Stack>
 
       <Stack gap={0.5}>
-        <h4>Base colors</h4>
-        <p>
-          Each scale keeps its base color’s chroma and hue. Step 96, for example, has 96.5% OKLCH
-          lightness.
-        </p>
+        <h4>Semantic colors</h4>
         <ColorTokenTable tokens={scales.map((scale) => scale.base)} />
       </Stack>
 

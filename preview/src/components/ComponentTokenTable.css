@@ -2,6 +2,7 @@
 /* Columns follow Figma's widths, but a column grows when its content needs more,
    like a Button on a narrow screen. */
 .component-token-table {
+  min-width: 48rem;
   width: 100%;
 }
 

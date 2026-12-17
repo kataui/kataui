@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Button, type ButtonVariant, Stack } from "@kataui/react";
 import { ComponentTokenTable, type TokenGroup } from "./ComponentTokenTable.tsx";
+import { PreviewTable } from "./PreviewTable.tsx";
 
 // Outline first: it's the default. Same order as Figma.
 const variants: ButtonVariant[] = ["outline", "solid", "ghost"];
@@ -61,7 +62,7 @@ export function ButtonSection() {
           {schemes.map((scheme) => (
             <div key={scheme} className="panel" data-color-scheme={scheme}>
               <h5>{scheme === "light" ? "Light mode" : "Dark mode"}</h5>
-              <table>
+              <PreviewTable>
                 <thead>
                   <tr>
                     <th>variant</th>
@@ -86,7 +87,7 @@ export function ButtonSection() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </PreviewTable>
             </div>
           ))}
         </div>

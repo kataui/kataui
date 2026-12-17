@@ -55,15 +55,16 @@ Kata UI defines its tokens as CSS variables on `:root`. Shared colors live in
 
 Colors have three layers. Here's how an outline button gets its text color in light mode.
 
-| Layer     | What it does                                | Example                          |
-| --------- | ------------------------------------------- | -------------------------------- |
-| Primitive | Defines a named color.                      | `--color-slate`                  |
-| Semantic  | Uses a neutral scale step for strong text.  | `--color-foreground-dark-strong` |
-| Theme     | Picks the right color for the current mode. | `--color-foreground-strong`      |
+| Layer     | What it does                                | Example                        |
+| --------- | ------------------------------------------- | ------------------------------ |
+| Primitive | Defines a named color.                      | `--color-slate`                |
+| Semantic  | Defines a step on the neutral scale.        | `--color-neutral-alternate-20` |
+| Theme     | Picks the right color for the current mode. | `--color-foreground-strong`    |
 
 The semantic token `--color-neutral-alternate` defaults to Slate. Its 17 steps
-keep Slate's chroma and hue. For example, `--color-neutral-alternate-20` sets
-lightness to 20.5% and supplies `--color-foreground-dark-strong`.
+keep Slate's chroma and hue. In light mode, `--color-foreground-strong` uses
+`--color-neutral-alternate-20` (20.5% lightness). In dark mode, it uses
+`--color-neutral-99` (99.5% lightness).
 
 Component tokens belong to the theme layer. In [button.css](packages/tokens/styles/components/button.css),
 `--button-color-neutral-outline-foreground` points to `--color-foreground-strong`. This lets an

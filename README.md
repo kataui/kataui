@@ -83,7 +83,7 @@ preview/                        the preview page (not published)
 | `npm run preview`      | Starts the preview page at http://localhost:2703                |
 | `npm run build`        | Builds `@kataui/react` into `packages/react/dist`               |
 | `npm run colors`       | Rewrites the color comments in `colors.css` (OKLCH · HSL · hex) |
-| `npm run colors:check` | Fails if those comments are out of date                         |
+| `npm run colors:check` | Checks color comments and references in token styles            |
 | `npm run typecheck`    | Checks all TypeScript                                           |
 | `npm run format`       | Formats every file with Prettier                                |
 

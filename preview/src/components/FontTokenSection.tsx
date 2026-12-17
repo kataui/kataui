@@ -1,5 +1,6 @@
 import { Stack } from "@kataui/react";
 import fontsCss from "../../../packages/tokens/styles/base/fonts.css?raw";
+import { PreviewTable } from "./PreviewTable.tsx";
 import "./FontTokenSection.css";
 
 /*
@@ -75,7 +76,7 @@ export function FontTokenSection() {
 
       <Stack gap={0.5}>
         <h4>Primitive</h4>
-        <table className="font-token-table">
+        <PreviewTable className="font-token-table">
           <thead>
             <tr>
               <th></th>
@@ -96,12 +97,12 @@ export function FontTokenSection() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </PreviewTable>
       </Stack>
 
       <Stack gap={0.5}>
         <h4>Semantic</h4>
-        <table className="font-token-table">
+        <PreviewTable className="font-token-table">
           <thead>
             <tr>
               <th></th>
@@ -126,12 +127,12 @@ export function FontTokenSection() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </PreviewTable>
       </Stack>
 
       <Stack gap={0.5}>
         <h4>Responsive</h4>
-        <table className="font-token-table">
+        <PreviewTable className="font-token-table">
           <thead>
             <tr>
               <th></th>
@@ -156,7 +157,7 @@ export function FontTokenSection() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </PreviewTable>
       </Stack>
     </Stack>
   );

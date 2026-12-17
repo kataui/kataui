@@ -6,15 +6,15 @@ const variants: CardVariant[] = ["solid", "outline"];
 
 function Example({ variant }: { variant: CardVariant }) {
   return (
-    <Card variant={variant} style={{ flex: 1 }}>
+    <Card variant={variant} style={{ flex: "1 1 18rem" }}>
       <Stack gap={0.25}>
         <h4>Card heading</h4>
         <p>
           A short description of what this card is about. <code>{variant}</code>
         </p>
       </Stack>
-      <Stack direction="row" gap={0.5}>
-        <Input placeholder="Placeholder" style={{ flex: 1 }} />
+      <Stack direction="row" gap={0.5} style={{ flexWrap: "wrap" }}>
+        <Input placeholder="Placeholder" style={{ flex: "1 1 9rem" }} />
         <Button>Button</Button>
       </Stack>
     </Card>
@@ -46,7 +46,7 @@ export function CardSection() {
         {schemes.map((scheme) => (
           <div key={scheme} className="panel" data-color-scheme={scheme}>
             <h5>{scheme === "light" ? "Light mode" : "Dark mode"}</h5>
-            <Stack direction="row" gap={1.5}>
+            <Stack direction="row" gap={1.5} style={{ flexWrap: "wrap" }}>
               {variants.map((variant) => (
                 <Example key={variant} variant={variant} />
               ))}

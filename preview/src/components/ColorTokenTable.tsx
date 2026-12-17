@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { formatAll } from "../../../packages/tokens/scripts/color-formats.ts";
+import { PreviewTable } from "./PreviewTable.tsx";
 import "./ColorTokenTable.css";
 
 type Formats = { oklch: string; hsl: string; hex: string };
@@ -36,7 +37,7 @@ export function ColorTokenTable({ tokens }: { tokens: string[] }) {
   }, []);
 
   return (
-    <table className="color-token-table" ref={table}>
+    <PreviewTable className="color-token-table" ref={table}>
       <thead>
         <tr>
           <th></th>
@@ -65,6 +66,6 @@ export function ColorTokenTable({ tokens }: { tokens: string[] }) {
           </tr>
         ))}
       </tbody>
-    </table>
+    </PreviewTable>
   );
 }

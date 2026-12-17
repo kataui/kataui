@@ -3,14 +3,15 @@
   aliases and scale steps in styles/base/colors.css.
 
   Run:   npm run colors          rewrites the comments
-         npm run colors:check    fails if they're out of date
+         npm run colors:check    checks comments and required token references
 
   Handles oklch(L C H), var(--a) with an optional fallback and oklch(from var(--a) L c h).
 */
-import { readFileSync, writeFileSync } from "node:fs";
+import { globSync, readFileSync, writeFileSync } from "node:fs";
 import { formatAll, type Oklch } from "./color-formats.ts";
 
-const file = new URL("../styles/base/colors.css", import.meta.url);
+const styles = new URL("../styles/", import.meta.url);
+const file = new URL("base/colors.css", styles);
 const check = process.argv.includes("--check");
 
 const css = readFileSync(file, "utf8");
@@ -62,18 +63,16 @@ function resolveName(name: string): Oklch {
   return resolve(value);
 }
 
-let inPrimitive = false;
 const output = lines.map((line, i) => {
-  if (line.includes("1. Primitive")) inPrimitive = true;
-  if (line.includes("2. Semantic")) inPrimitive = false;
+  // Primitives have literal OKLCH values. Neutral aliases and steps refer to other colors.
+  const isPrimitive = /^\s*--color-[\w-]+:\s*oklch\((?!\s*from\b)/.test(line);
   const isNeutral = /^\s*--color-neutral(?:-alternate)?(?:-\d+)?:/.test(line);
-  if (inComment[i] || (!inPrimitive && !isNeutral)) return line;
+  if (inComment[i] || (!isPrimitive && !isNeutral)) return line;
 
   const match = declaration.exec(line);
-  if (!match && /^\s*--[\w-]+:/.test(line)) {
+  if (!match) {
     throw new Error(`Keep each color on one line, so its comment can be written:\n${line}`);
   }
-  if (!match) return line;
 
   const [, indent, name, value] = match;
   const color = resolve(value!.trim());
@@ -84,12 +83,36 @@ const output = lines.map((line, i) => {
 
 const result = output.join("\n");
 
+// Check both branches of light-dark() and aliases across component files.
+// A var() with a fallback can safely refer to an undeclared custom property.
+function checkReferences() {
+  const declared = new Set<string>();
+  const references = new Map<string, Set<string>>();
+  for (const path of globSync("**/*.css", { cwd: styles })) {
+    const source = readFileSync(new URL(path, styles), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    for (const [, name] of source.matchAll(/(--[\w-]+)\s*:/g)) declared.add(name!);
+    const required = source.matchAll(/var\(\s*(--[\w-]+)\s*\)/g);
+    references.set(path, new Set(Array.from(required, (match) => match[1]!)));
+  }
+
+  for (const [path, names] of references) {
+    for (const name of names) {
+      if (declared.has(name)) continue;
+      console.error(`styles/${path} references undefined token ${name}`);
+      process.exitCode = 1;
+    }
+  }
+}
+
 if (check) {
+  checkReferences();
   if (result !== css) {
     console.error("The color comments in colors.css are out of date. Run: npm run colors");
-    process.exit(1);
+    process.exitCode = 1;
   }
-  console.log("The color comments in colors.css are up to date.");
+  if (!process.exitCode) {
+    console.log("Color comments are up to date and all required token references resolve.");
+  }
 } else {
   writeFileSync(file, result);
   console.log(result === css ? "colors.css: no changes." : "colors.css: comments updated.");

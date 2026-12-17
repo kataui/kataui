@@ -16,5 +16,5 @@
      the closest Figma steps are color.neutral-alternate.28 in light mode
      and color.neutral.78 in dark mode. */
   --link-color-foreground-hover: oklch(from currentColor calc(l - 0.08) c h);
-  --link-color-focus-ring: var(--color-focus-ring);
+  --link-color-focus-ring: var(--color-focus-ring-default);
 }

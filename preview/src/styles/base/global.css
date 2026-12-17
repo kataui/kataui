@@ -22,6 +22,20 @@ body {
   padding-left: 2rem;
 }
 
+@media (max-width: 54rem) {
+  html {
+    --preview-bar-height: 3.75rem;
+    scroll-padding-top: calc(var(--preview-bar-height) + 1rem);
+    /* Locking the page behind the drawer must not change the width of the tables. */
+    scrollbar-gutter: stable;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 0;
+  }
+}
+
 h1,
 h2,
 h3,
@@ -65,6 +79,7 @@ h5 {
 .panels {
   display: grid;
   gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* Each panel sets data-color-scheme, so it shows that mode whatever the system uses. */
@@ -74,6 +89,19 @@ h5 {
   border-radius: 0.1875rem;
   color: var(--color-foreground-default);
   padding: 1.5rem;
+}
+
+@media (max-width: 54rem) {
+  .panel {
+    padding: 1rem;
+  }
+}
+
+/* Leave room for focus rings on examples in the first column. */
+.table-scroll {
+  margin-inline: -0.25rem;
+  overflow-x: auto;
+  padding-inline: 0.25rem;
 }
 
 table {
