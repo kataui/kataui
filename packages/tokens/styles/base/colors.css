@@ -65,15 +65,22 @@
   --color-background-raised: light-dark(var(--color-neutral-99), var(--color-neutral-alternate-28));
   --color-background-default: light-dark(var(--color-neutral-96), var(--color-neutral-alternate-24));
   --color-background-sunken: light-dark(var(--color-neutral-93), var(--color-neutral-alternate-20));
+  --color-background-inverse-raised: light-dark(var(--color-neutral-alternate-28), var(--color-neutral-99));
+  --color-background-inverse-default: light-dark(var(--color-neutral-alternate-24), var(--color-neutral-96));
+  --color-background-inverse-sunken: light-dark(var(--color-neutral-alternate-20), var(--color-neutral-93));
 
   --color-foreground-strong: light-dark(var(--color-neutral-alternate-20), var(--color-neutral-99));
   --color-foreground-default: light-dark(var(--color-neutral-alternate-36), var(--color-neutral-84));
   --color-foreground-muted: light-dark(var(--color-neutral-alternate-48), var(--color-neutral-72));
+  --color-foreground-inverse-strong: light-dark(var(--color-neutral-99), var(--color-neutral-alternate-20));
+  --color-foreground-inverse-default: light-dark(var(--color-neutral-84), var(--color-neutral-alternate-36));
+  --color-foreground-inverse-muted: light-dark(var(--color-neutral-72), var(--color-neutral-alternate-48));
 
   --color-border-default: light-dark(var(--color-neutral-90), var(--color-neutral-alternate-32));
+  --color-border-inverse-default: light-dark(var(--color-neutral-alternate-32), var(--color-neutral-90));
 
-  /* Focus rings on every component: the strong text color at 50%. */
   --color-focus-ring-default: color-mix(in oklch, var(--color-foreground-strong) 50%, transparent);
+  --color-focus-ring-inverse-default: color-mix(in oklch, var(--color-foreground-inverse-strong) 50%, transparent);
 }
 
 /* Light or dark mode for a page or part of one:
