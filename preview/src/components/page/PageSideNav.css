@@ -16,16 +16,10 @@
   top: 0;
 }
 
-/*
-  page side nav logo: currently only text "Kata UI"
-*/
-
 .page-side-nav-logo {
   color: var(--color-foreground-strong);
-  font-family: var(--font-family-heading);
-  font-size: var(--font-size-xlarge);
-  font-weight: 600;
-  text-decoration: none;
+  display: flex;
+  width: fit-content;
 }
 
 /*

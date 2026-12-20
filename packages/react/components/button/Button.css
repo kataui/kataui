@@ -21,10 +21,10 @@
   cursor: pointer;
   display: inline-flex;
   font-family: var(--font-family-default);
-  font-size: 1rem;
+  font-size: var(--font-size-regular);
   font-weight: 500;
   justify-content: center;
-  line-height: 1.625;
+  line-height: var(--line-height-default);
   margin: 0;
   padding: 0.5rem 1.125rem;
 }

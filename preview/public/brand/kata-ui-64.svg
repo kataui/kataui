@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="#1f2121">
+  <title>Kata UI</title>
+  <rect width="23" height="64"/>
+  <path d="M27 0H64C64 17 48 30 27 30Z"/>
+  <path d="M27 64H64C64 47 48 34 27 34Z"/>
+</svg>

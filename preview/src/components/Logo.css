@@ -1,0 +1,8 @@
+.kata-logo {
+  background-color: currentColor;
+  display: inline-block;
+  flex-shrink: 0;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  vertical-align: middle;
+}

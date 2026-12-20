@@ -31,7 +31,8 @@
     "build": "rm -rf dist && tsc -p tsconfig.json && node scripts/copy-css.ts"
   },
   "dependencies": {
-    "@kataui/tokens": "^0.3.0"
+    "@kataui/tokens": "^0.3.0",
+    "@tabler/icons-react": "^3.60.0"
   },
   "peerDependencies": {
     "react": "^19.0.0"

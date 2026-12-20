@@ -1,5 +1,6 @@
 import { Stack } from "@kataui/react";
 import { useEffect, useRef, useState } from "react";
+import { Logo } from "../Logo.tsx";
 import "./PageSideNav.css";
 
 /** Each link jumps to the section with that id on the page. */
@@ -108,7 +109,7 @@ export function PageSideNav() {
 
   const logo = (
     <a className="page-side-nav-logo" href="#">
-      Kata UI
+      <Logo />
     </a>
   );
 
@@ -143,7 +144,7 @@ export function PageSideNav() {
                 <path d="M5 5l14 14M19 5L5 19" />
               </svg>
             </button>
-            <span className="page-side-nav-logo">Kata UI</span>
+            <Logo className="page-side-nav-logo" />
           </div>
           <SectionLinks currentId={currentId} onNavigate={close} />
         </div>

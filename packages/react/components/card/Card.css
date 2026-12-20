@@ -16,9 +16,9 @@
   display: flex;
   flex-direction: column;
   font-family: var(--font-family-default);
-  font-size: 1rem;
+  font-size: var(--font-size-regular);
   gap: 1rem;
-  line-height: 1.6;
+  line-height: var(--line-height-default);
   padding: 1.5rem;
 }
 
@@ -37,9 +37,9 @@
 .card :where(h1, h2, h3, h4, h5, h6) {
   color: var(--card-color-heading);
   font-family: var(--font-family-heading);
-  font-size: 1.25rem;
+  font-size: var(--font-size-xlarge);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: var(--line-height-heading);
   margin: 0;
 }
 
