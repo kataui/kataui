@@ -17,6 +17,7 @@ const groups = [
     links: [
       { id: "button", label: "Button" },
       { id: "card", label: "Card" },
+      { id: "icon", label: "Icon" },
       { id: "input", label: "Input" },
       { id: "link", label: "Link" },
       { id: "stack", label: "Stack" },

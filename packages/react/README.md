@@ -54,6 +54,34 @@ A surface that groups related content. Put anything inside: headings get Card's 
 
 `solid` has a raised background and no border. `outline` has a border and no background. Every other `<div>` prop works too.
 
+## Icon
+
+An icon from [Tabler](https://tabler.io/icons), sized to the text around it.
+
+```tsx
+<Button>
+  <Icon icon="plus" />
+  Add
+</Button>
+```
+
+| Prop    | Values                                        | Default  |
+| ------- | --------------------------------------------- | -------- |
+| `icon`  | an icon name, or any other icon component     | required |
+| `label` | what the icon means, for screen readers       | none     |
+
+Kata UI includes 70 Tabler icons, with Tabler's names (`"arrow-right"`, `"calendar"`, `"x"`…). Your editor suggests them as you type, and the `IconName` type lists them. To use any other icon, pass its component instead:
+
+```tsx
+import { IconCompass } from "@tabler/icons-react";
+
+<Icon icon={IconCompass} label="Explore" />
+```
+
+Icons from other sets, like Lucide, work the same way and get the same size and stroke.
+
+The icon is `1.25em` (20px next to 16px text) and draws in the text color. Without `label`, screen readers skip it, which is right when text next to it already says what it means. Every other `<svg>` prop works too.
+
 ## Input
 
 A text field.

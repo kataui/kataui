@@ -3,6 +3,7 @@ import { ButtonSection } from "./components/ButtonSection.tsx";
 import { CardSection } from "./components/CardSection.tsx";
 import { ColorTokenSection } from "./components/ColorTokenSection.tsx";
 import { FontTokenSection } from "./components/FontTokenSection.tsx";
+import { IconSection } from "./components/IconSection.tsx";
 import { InputSection } from "./components/InputSection.tsx";
 import { LinkSection } from "./components/LinkSection.tsx";
 import { PageMain } from "./components/page/PageMain.tsx";
@@ -38,6 +39,7 @@ export function App() {
           <h2>Components</h2>
           <ButtonSection />
           <CardSection />
+          <IconSection />
           <InputSection />
           <LinkSection />
           <StackSection />

@@ -23,6 +23,8 @@
   font-family: var(--font-family-default);
   font-size: var(--font-size-regular);
   font-weight: 500;
+  /* Space between an icon and the text. */
+  gap: 0.5rem;
   justify-content: center;
   line-height: var(--line-height-default);
   margin: 0;

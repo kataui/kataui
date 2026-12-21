@@ -1,0 +1,18 @@
+/*
+  Icon's size and stroke. Icon has no colors: it draws in the text color (currentColor).
+
+  The icon is 1.25em, so it follows the text around it: 20px next to 16px text.
+  CSS wins over the width, height and stroke attributes the icon sets on its <svg>,
+  and the icon's paths inherit them from there.
+*/
+
+.icon {
+  flex-shrink: 0;
+  height: 1.25em;
+  stroke-linecap: square;
+  /* Measured in the icon's 24-unit grid, so it scales with the icon:
+     2.1 draws 1.75px at 20px (1.75 × 24 / 20), as in Figma. */
+  stroke-width: 2.1;
+  vertical-align: -0.25em;
+  width: 1.25em;
+}
