@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kata UI preview</title>
+    <!-- Applies a saved light or dark choice before the page paints, so it doesn't flash.
+         Same key as src/components/page/colorScheme.ts. -->
+    <script>
+      try {
+        var s = localStorage.getItem("kataui-color-scheme");
+        if (s === "light" || s === "dark") document.documentElement.dataset.colorScheme = s;
+      } catch (e) {}
+    </script>
     <!-- No font links: the fonts come with @kataui/tokens (see fonts.css). -->
   </head>
   <body>

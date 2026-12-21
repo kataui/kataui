@@ -8,6 +8,12 @@
   }
 }
 
+/* PageHeader's height. Section links land just below it. */
+html {
+  --preview-header-height: 4.25rem;
+  scroll-padding-top: calc(var(--preview-header-height) + 1rem);
+}
+
 body {
   background: var(--color-background-default);
   color: var(--color-foreground-default);
@@ -24,8 +30,7 @@ body {
 
 @media (max-width: 54rem) {
   html {
-    --preview-bar-height: 3.75rem;
-    scroll-padding-top: calc(var(--preview-bar-height) + 1rem);
+    --preview-header-height: 3.75rem;
     /* Locking the page behind the drawer must not change the width of the tables. */
     scrollbar-gutter: stable;
   }

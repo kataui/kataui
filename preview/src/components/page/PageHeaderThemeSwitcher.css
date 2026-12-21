@@ -1,0 +1,16 @@
+/*
+  The space inside the button (icon, gap and "Theme: System", the longest label)
+  is 144.2px, so the button doesn't change size as the label changes.
+  content-box: min-width leaves out the padding and border, so it holds on mobile too,
+  where the padding is smaller.
+*/
+.page-header-theme-switcher {
+  box-sizing: content-box;
+  min-width: 9.0625rem;
+}
+
+@media (max-width: 54rem) {
+  .page-header-theme-switcher {
+    padding-inline: clamp(0.375rem, 4vw - 0.375rem, 0.75rem);
+  }
+}
