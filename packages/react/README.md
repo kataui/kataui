@@ -51,10 +51,19 @@ A surface that groups related content. Put anything inside: headings get Card's 
 | Prop         | Values                                               | Default         |
 | ------------ | ---------------------------------------------------- | --------------- |
 | `background` | `"raised"`, `"default"`, `"sunken"`, `"transparent"` | `"transparent"` |
-| `border`     | `true`, `false`                                      | `true`          |
+| `border`     | a width in pixels: `0`, `1`, `1.5`, `2`…             | `1`             |
 | `inverse`    | `true`, `false`                                      | `false`         |
 
 `background` uses the background token with the same name: `raised` is the lightest and `sunken` the darkest, in both modes. Every other `<div>` prop works too.
+
+`border` is the border width in pixels. `border={0}` removes it, but the card keeps a transparent 1px border, so it's the same size as with `border={1}`. A wider border, like `border={1.5}` or `border={2}`, makes the card grow by the extra width, so it sits slightly out of line with 1px cards next to it. `border` on its own means `1` and `border={false}` means `0`, but prefer numbers.
+
+```tsx
+<Card border={0}>No border</Card>
+<Card border={2}>A 2px border</Card>
+```
+
+In Figma, Card's `border` property has only `0` and `1` for now. For a wider border, change the stroke weight on the instance.
 
 `inverse` switches the card, and everything inside it, to the opposite of the light or dark mode around it. Use it with a `background`. With `transparent`, the text flips but the page behind it doesn't, so it can be hard to read.
 
@@ -64,6 +73,8 @@ A surface that groups related content. Put anything inside: headings get Card's 
   <Button>Button</Button>
 </Card>
 ```
+
+In Figma, Card has no `inverse` property. Instead, set the card's theme mode in Appearance to the opposite of the page's: dark on a light page, light on a dark one. In code, that's `inverse`.
 
 ## Icon
 

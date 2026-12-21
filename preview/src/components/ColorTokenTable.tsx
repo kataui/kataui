@@ -51,11 +51,7 @@ export function ColorTokenTable({ tokens }: { tokens: string[] }) {
         {tokens.map((token) => (
           <tr key={token}>
             <td>
-              <span
-                className="swatch"
-                data-token={token}
-                style={{ background: `var(${cssVariable(token)})` }}
-              />
+              <span className="swatch" data-token={token} style={{ background: `var(${cssVariable(token)})` }} />
             </td>
             <td>
               <code>{token}</code>

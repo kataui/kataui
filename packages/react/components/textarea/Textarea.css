@@ -9,7 +9,7 @@
 .textarea {
   background: var(--textarea-color-background);
   border: 1px solid var(--textarea-color-border-default);
-  border-radius: 0.1875rem;
+  border-radius: 0.25rem;
   box-sizing: border-box;
   color: var(--textarea-color-foreground);
   font: inherit;

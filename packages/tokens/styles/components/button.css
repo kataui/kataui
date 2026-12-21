@@ -30,18 +30,12 @@
   /* ---------- neutral, solid ---------- */
 
   /* The solid button uses light text on a dark fill in light mode and the reverse in dark mode. */
-  --button-color-neutral-solid-foreground: light-dark(
-    var(--color-neutral-99),
-    var(--color-neutral-alternate-20)
-  );
+  --button-color-neutral-solid-foreground: light-dark(var(--color-neutral-99), var(--color-neutral-alternate-20));
   --button-color-neutral-solid-background-default: light-dark(
     var(--color-neutral-alternate-28),
     var(--color-neutral-99)
   );
-  --button-color-neutral-solid-background-hover: light-dark(
-    var(--color-neutral-alternate-24),
-    var(--color-neutral-96)
-  );
+  --button-color-neutral-solid-background-hover: light-dark(var(--color-neutral-alternate-24), var(--color-neutral-96));
   --button-color-neutral-solid-background-active: light-dark(
     var(--color-neutral-alternate-20),
     var(--color-neutral-93)
@@ -66,11 +60,7 @@
   /* ---------- neutral, every variant ---------- */
 
   --button-color-neutral-focus-ring: var(--color-focus-ring-default);
-  --button-color-neutral-disabled-foreground: color-mix(
-    in oklch,
-    var(--color-foreground-muted) 90%,
-    transparent
-  );
+  --button-color-neutral-disabled-foreground: color-mix(in oklch, var(--color-foreground-muted) 90%, transparent);
   --button-color-neutral-disabled-background: light-dark(
     color-mix(in oklch, var(--color-foreground-muted) 6%, transparent),
     color-mix(in oklch, var(--color-foreground-muted) 8%, transparent)

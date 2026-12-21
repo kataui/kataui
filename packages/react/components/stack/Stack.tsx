@@ -20,9 +20,7 @@ export function Stack({ direction = "column", gap, className, style, ...props }:
     <div
       className={className ? `stack ${className}` : "stack"}
       data-direction={direction}
-      style={
-        gap === undefined ? style : ({ "--stack-gap": `${gap}rem`, ...style } as CSSProperties)
-      }
+      style={gap === undefined ? style : ({ "--stack-gap": `${gap}rem`, ...style } as CSSProperties)}
       {...props}
     />
   );

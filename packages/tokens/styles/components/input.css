@@ -24,9 +24,5 @@
     color-mix(in oklch, var(--color-foreground-muted) 6%, transparent),
     color-mix(in oklch, var(--color-foreground-muted) 8%, transparent)
   );
-  --input-color-disabled-foreground: color-mix(
-    in oklch,
-    var(--color-foreground-muted) 90%,
-    transparent
-  );
+  --input-color-disabled-foreground: color-mix(in oklch, var(--color-foreground-muted) 90%, transparent);
 }

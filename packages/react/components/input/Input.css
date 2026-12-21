@@ -9,7 +9,7 @@
 .input {
   background: var(--input-color-background);
   border: 1px solid var(--input-color-border-default);
-  border-radius: 0.1875rem;
+  border-radius: 0.25rem;
   box-sizing: border-box;
   color: var(--input-color-foreground);
   font-family: var(--font-family-default);

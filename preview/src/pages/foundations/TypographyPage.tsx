@@ -9,13 +9,11 @@ import "./TypographyPage.css";
   Comments are dropped first: they hold override examples that look like tokens.
 */
 const fontsCode = fontsCss.replace(/\/\*[\s\S]*?\*\//g, "");
-const tokens = [...fontsCode.matchAll(/^\s*--(font-[a-z-]+):\s*(.+?);/gm)].map(
-  ([, name = "", value = ""]) => ({
-    name: name.replace(/^font-(family|size)-/, "font.$1."),
-    cssVariable: `--${name}`,
-    value,
-  }),
-);
+const tokens = [...fontsCode.matchAll(/^\s*--(font-[a-z-]+):\s*(.+?);/gm)].map(([, name = "", value = ""]) => ({
+  name: name.replace(/^font-(family|size)-/, "font.$1."),
+  cssVariable: `--${name}`,
+  value,
+}));
 
 // Primitive families name a font: "Inter".
 const primitiveFamilies = tokens.filter(
@@ -68,9 +66,8 @@ export function TypographyPage() {
       <Stack gap={0.5}>
         <h1>Typography</h1>
         <p>
-          Onest and Martian Mono come with @kataui/tokens, from Fontsource. They're served from the
-          app's own site, and only downloaded when text uses them. To use other fonts, override the
-          semantic tokens.
+          Onest and Martian Mono come with @kataui/tokens, from Fontsource. They're served from the app's own site, and
+          only downloaded when text uses them. To use other fonts, override the semantic tokens.
         </p>
       </Stack>
 

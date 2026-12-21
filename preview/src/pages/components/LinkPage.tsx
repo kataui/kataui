@@ -21,7 +21,7 @@ const states: { name: State; style?: CSSProperties }[] = [
   {
     name: "focus",
     style: {
-      borderRadius: "0.1875rem",
+      borderRadius: "0.25rem",
       outline: "2px solid var(--link-color-focus-ring)",
       outlineOffset: "2px",
     },

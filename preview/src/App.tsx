@@ -44,9 +44,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             {pageGroups.flatMap((group) =>
-              group.pages.map((page) => (
-                <Route element={page.element} key={page.path} path={page.path} />
-              )),
+              group.pages.map((page) => <Route element={page.element} key={page.path} path={page.path} />),
             )}
           </Routes>
         </PageMain>

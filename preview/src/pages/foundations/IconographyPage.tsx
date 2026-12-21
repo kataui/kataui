@@ -13,8 +13,7 @@ export function IconographyPage() {
       <Stack gap={0.5}>
         <h1>Iconography</h1>
         <p>
-          Kata UI uses <Link href="https://tabler.io/icons">Tabler Icons</Link>, with Tabler's own
-          names.
+          Kata UI uses <Link href="https://tabler.io/icons">Tabler Icons</Link>, with Tabler's own names.
         </p>
       </Stack>
 

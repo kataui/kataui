@@ -21,15 +21,7 @@ const states: { name: State; style?: CSSProperties; disabled?: boolean }[] = [
 ];
 
 /** fill: as wide as its cell, as in Figma's token table. */
-function Example({
-  content,
-  state,
-  fill,
-}: {
-  content: (typeof contents)[number];
-  state: State;
-  fill?: boolean;
-}) {
+function Example({ content, state, fill }: { content: (typeof contents)[number]; state: State; fill?: boolean }) {
   const { style, disabled } = states.find((each) => each.name === state)!;
   return (
     <Input
@@ -62,12 +54,7 @@ const groups: TokenGroup[] = [
   {
     label: "filled, focus",
     example: <Example content="filled" state="focus" fill />,
-    tokens: [
-      `${base}.background`,
-      `${base}.border.default`,
-      `${base}.foreground`,
-      `${base}.focus-ring`,
-    ],
+    tokens: [`${base}.background`, `${base}.border.default`, `${base}.foreground`, `${base}.focus-ring`],
   },
   {
     label: "empty, disabled",

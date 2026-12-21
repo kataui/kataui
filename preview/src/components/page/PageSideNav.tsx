@@ -87,13 +87,7 @@ function MenuDrawer() {
 
   return (
     <>
-      <button
-        aria-haspopup="dialog"
-        aria-label="Open menu"
-        className="page-side-nav-open"
-        onClick={open}
-        type="button"
-      >
+      <button aria-haspopup="dialog" aria-label="Open menu" className="page-side-nav-open" onClick={open} type="button">
         <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
           <path d="M3 6h18M3 12h18M3 18h18" />
         </svg>

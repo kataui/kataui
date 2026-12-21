@@ -15,7 +15,7 @@
   /* Transparent unless the variant sets a color: every variant keeps the same size,
      and high contrast mode still draws an edge. */
   border: 1px solid var(--button-border, transparent);
-  border-radius: 0.1875rem;
+  border-radius: 0.25rem;
   box-sizing: border-box;
   color: var(--button-foreground);
   cursor: pointer;

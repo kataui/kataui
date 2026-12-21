@@ -10,7 +10,5 @@ export type TextareaProps = ComponentPropsWithRef<"textarea">;
  * rows defaults to 3. The user can drag it taller.
  */
 export function Textarea({ rows = 3, className, ...props }: TextareaProps) {
-  return (
-    <textarea rows={rows} className={className ? `textarea ${className}` : "textarea"} {...props} />
-  );
+  return <textarea rows={rows} className={className ? `textarea ${className}` : "textarea"} {...props} />;
 }

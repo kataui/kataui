@@ -9,7 +9,7 @@
 .iconography-page-tile {
   align-items: center;
   border: 1px solid var(--color-border-default);
-  border-radius: 0.1875rem;
+  border-radius: 0.25rem;
   color: var(--color-foreground-strong);
   display: flex;
   flex-direction: column;

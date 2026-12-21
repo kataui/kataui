@@ -4,13 +4,15 @@
 
   The props pick tokens into these local variables:
     --card-background, --card-border
-  Without a border the card keeps a transparent 1px one, so it's the same size either way.
+  The border prop is a width in pixels (default 1). Card.tsx passes any width other than 0
+  or 1 as --card-border-width. With border 0 the card keeps a transparent 1px border, so
+  it's the same size as with 1. Wider borders make the card grow by the extra width.
 */
 
 .card {
   background: var(--card-background, transparent);
-  border: 1px solid var(--card-border, transparent);
-  border-radius: 0.1875rem;
+  border: var(--card-border-width, 1px) solid var(--card-border, transparent);
+  border-radius: 0.25rem;
   box-sizing: border-box;
   color: var(--card-color-foreground-default);
   display: flex;
@@ -34,7 +36,7 @@
   --card-background: var(--card-color-background-sunken);
 }
 
-.card[data-border] {
+.card:not([data-border="0"]) {
   --card-border: var(--card-color-border-default);
 }
 

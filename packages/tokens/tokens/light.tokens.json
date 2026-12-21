@@ -1,0 +1,112 @@
+{
+  "color": {
+    "$type": "color",
+    "sand": { "$value": { "colorSpace": "oklch", "components": [0.965, 0.002, 80], "hex": "#F4F3F2" } },
+    "slate": { "$value": { "colorSpace": "oklch", "components": [0.245, 0.003, 215], "hex": "#1F2121" } },
+    "neutral": {
+      "$root": { "$value": "{color.sand}" },
+      "99": { "$value": { "colorSpace": "oklch", "components": [0.995, 0.002, 80], "hex": "#FEFDFC" } },
+      "96": { "$value": { "colorSpace": "oklch", "components": [0.965, 0.002, 80], "hex": "#F4F3F2" } },
+      "93": { "$value": { "colorSpace": "oklch", "components": [0.935, 0.002, 80], "hex": "#EAE9E8" } },
+      "90": { "$value": { "colorSpace": "oklch", "components": [0.905, 0.002, 80], "hex": "#E0DFDE" } },
+      "84": { "$value": { "colorSpace": "oklch", "components": [0.845, 0.002, 80], "hex": "#CDCCCB" } },
+      "78": { "$value": { "colorSpace": "oklch", "components": [0.785, 0.002, 80], "hex": "#B9B9B7" } },
+      "72": { "$value": { "colorSpace": "oklch", "components": [0.725, 0.002, 80], "hex": "#A7A6A5" } },
+      "66": { "$value": { "colorSpace": "oklch", "components": [0.665, 0.002, 80], "hex": "#949392" } },
+      "60": { "$value": { "colorSpace": "oklch", "components": [0.605, 0.002, 80], "hex": "#828180" } },
+      "54": { "$value": { "colorSpace": "oklch", "components": [0.545, 0.002, 80], "hex": "#71706F" } },
+      "48": { "$value": { "colorSpace": "oklch", "components": [0.485, 0.002, 80], "hex": "#5F5F5E" } },
+      "42": { "$value": { "colorSpace": "oklch", "components": [0.425, 0.002, 80], "hex": "#4F4E4D" } },
+      "36": { "$value": { "colorSpace": "oklch", "components": [0.365, 0.002, 80], "hex": "#3F3E3D" } },
+      "32": { "$value": { "colorSpace": "oklch", "components": [0.325, 0.002, 80], "hex": "#353433" } },
+      "28": { "$value": { "colorSpace": "oklch", "components": [0.285, 0.002, 80], "hex": "#2B2A29" } },
+      "24": { "$value": { "colorSpace": "oklch", "components": [0.245, 0.002, 80], "hex": "#21201F" } },
+      "20": { "$value": { "colorSpace": "oklch", "components": [0.205, 0.002, 80], "hex": "#181716" } }
+    },
+    "neutral-alternate": {
+      "$root": { "$value": "{color.slate}" },
+      "99": { "$value": { "colorSpace": "oklch", "components": [0.995, 0.003, 215], "hex": "#FBFEFF" } },
+      "96": { "$value": { "colorSpace": "oklch", "components": [0.965, 0.003, 215], "hex": "#F1F4F5" } },
+      "93": { "$value": { "colorSpace": "oklch", "components": [0.935, 0.003, 215], "hex": "#E7EAEB" } },
+      "90": { "$value": { "colorSpace": "oklch", "components": [0.905, 0.003, 215], "hex": "#DDE0E1" } },
+      "84": { "$value": { "colorSpace": "oklch", "components": [0.845, 0.003, 215], "hex": "#CACDCD" } },
+      "78": { "$value": { "colorSpace": "oklch", "components": [0.785, 0.003, 215], "hex": "#B7B9BA" } },
+      "72": { "$value": { "colorSpace": "oklch", "components": [0.725, 0.003, 215], "hex": "#A4A7A7" } },
+      "66": { "$value": { "colorSpace": "oklch", "components": [0.665, 0.003, 215], "hex": "#929495" } },
+      "60": { "$value": { "colorSpace": "oklch", "components": [0.605, 0.003, 215], "hex": "#808283" } },
+      "54": { "$value": { "colorSpace": "oklch", "components": [0.545, 0.003, 215], "hex": "#6E7071" } },
+      "48": { "$value": { "colorSpace": "oklch", "components": [0.485, 0.003, 215], "hex": "#5D5F60" } },
+      "42": { "$value": { "colorSpace": "oklch", "components": [0.425, 0.003, 215], "hex": "#4D4F4F" } },
+      "36": { "$value": { "colorSpace": "oklch", "components": [0.365, 0.003, 215], "hex": "#3D3F3F" } },
+      "32": { "$value": { "colorSpace": "oklch", "components": [0.325, 0.003, 215], "hex": "#323435" } },
+      "28": { "$value": { "colorSpace": "oklch", "components": [0.285, 0.003, 215], "hex": "#282A2B" } },
+      "24": { "$value": { "colorSpace": "oklch", "components": [0.245, 0.003, 215], "hex": "#1F2121" } },
+      "20": { "$value": { "colorSpace": "oklch", "components": [0.205, 0.003, 215], "hex": "#161718" } }
+    },
+    "background": {
+      "raised": { "$value": "{color.neutral.99}" },
+      "default": { "$value": "{color.neutral.96}" },
+      "sunken": { "$value": "{color.neutral.93}" },
+      "inverse": {
+        "raised": { "$value": "{color.neutral-alternate.28}" },
+        "default": { "$value": "{color.neutral-alternate.24}" },
+        "sunken": { "$value": "{color.neutral-alternate.20}" }
+      }
+    },
+    "foreground": {
+      "strong": { "$value": "{color.neutral-alternate.20}" },
+      "default": { "$value": "{color.neutral-alternate.36}" },
+      "muted": { "$value": "{color.neutral-alternate.48}" },
+      "inverse": {
+        "strong": { "$value": "{color.neutral.99}" },
+        "default": { "$value": "{color.neutral.84}" },
+        "muted": { "$value": "{color.neutral.72}" }
+      }
+    },
+    "border": {
+      "default": { "$value": "{color.neutral.90}" },
+      "inverse": {
+        "default": { "$value": "{color.neutral-alternate.32}" }
+      }
+    },
+    "focus-ring": {
+      "default": {
+        "$description": "color.foreground.strong at 50%",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.205, 0.003, 215],
+          "alpha": 0.5,
+          "hex": "#161718"
+        }
+      },
+      "inverse": {
+        "default": {
+          "$description": "color.foreground.inverse.strong at 50%",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.995, 0.002, 80],
+            "alpha": 0.5,
+            "hex": "#FEFDFC"
+          }
+        }
+      }
+    }
+  },
+  "card": {
+    "color": {
+      "$type": "color",
+      "background": {
+        "raised": { "$value": "{color.background.raised}" },
+        "default": { "$value": "{color.background.default}" },
+        "sunken": { "$value": "{color.background.sunken}" }
+      },
+      "border": {
+        "default": { "$value": "{color.border.default}" }
+      },
+      "foreground": {
+        "strong": { "$value": "{color.foreground.strong}" },
+        "default": { "$value": "{color.foreground.default}" }
+      }
+    }
+  }
+}

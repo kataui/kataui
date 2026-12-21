@@ -19,13 +19,7 @@ export interface ButtonProps extends Omit<ComponentPropsWithRef<"button">, "colo
  * which Button.css reads: variant="solid" → data-variant="solid".
  * type defaults to "button", so a Button inside a form doesn't submit it unless asked to.
  */
-export function Button({
-  color = "neutral",
-  variant = "outline",
-  type = "button",
-  className,
-  ...props
-}: ButtonProps) {
+export function Button({ color = "neutral", variant = "outline", type = "button", className, ...props }: ButtonProps) {
   return (
     <button
       type={type}

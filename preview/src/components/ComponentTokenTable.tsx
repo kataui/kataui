@@ -36,10 +36,7 @@ for (const css of [colorsCss, ...Object.values(componentCss)]) {
   // Comments hold override examples that look like declarations, so drop them first.
   const code = css.replace(/\/\*[\s\S]*?\*\//g, "");
   for (const [, name = "", value = ""] of code.matchAll(/--([\w-]+):\s*([^;]+);/g)) {
-    declarations.set(
-      name,
-      value.replace(/\s+/g, " ").replace(/\(\s/g, "(").replace(/\s\)/g, ")").trim(),
-    );
+    declarations.set(name, value.replace(/\s+/g, " ").replace(/\(\s/g, "(").replace(/\s\)/g, ")").trim());
   }
 }
 
@@ -64,8 +61,7 @@ const cssName = (docs: string) => docs.replaceAll(".", "-");
 /** The two named colors used by the neutral scales. */
 const isPrimitive = (name: string) => /^color-(sand|slate)$/.test(name);
 /** Neutral aliases, their scale steps and the roles that use them. */
-const isSemantic = (name: string) =>
-  /^color-(neutral(-|$)|(background|foreground|border)-(light|dark)-)/.test(name);
+const isSemantic = (name: string) => /^color-(neutral(-|$)|(background|foreground|border)-(light|dark)-)/.test(name);
 
 /** Splits "a, f(b, c), d" at its top-level commas. */
 function splitArguments(text: string) {
@@ -163,19 +159,11 @@ function Name({ children }: { children: string }) {
 /**
   Column widths in px, as in the component's Figma tokens frame: Example, swatch,
   Theme, Semantic, Primitive. Shown as shares of the table's width.
-  Button's are the default; Input, Textarea and Card have a wider Example column.
+  Button's are the default; Input and Textarea have a wider Example column.
 */
 const buttonColumns = [160, 48, 440, 412, 178];
 
-function TokenTable({
-  groups,
-  mode,
-  columns,
-}: {
-  groups: TokenGroup[];
-  mode: Mode;
-  columns: number[];
-}) {
+function TokenTable({ groups, mode, columns }: { groups: TokenGroup[]; mode: Mode; columns: number[] }) {
   const total = columns.reduce((sum, width) => sum + width, 0);
   return (
     <PreviewTable className="component-token-table">
@@ -230,13 +218,7 @@ function TokenTable({
 }
 
 /** "Tokens", then a light mode panel and a dark mode panel. */
-export function ComponentTokenTable({
-  groups,
-  columns = buttonColumns,
-}: {
-  groups: TokenGroup[];
-  columns?: number[];
-}) {
+export function ComponentTokenTable({ groups, columns = buttonColumns }: { groups: TokenGroup[]; columns?: number[] }) {
   return (
     <Stack gap={0.5}>
       <h2>Tokens</h2>

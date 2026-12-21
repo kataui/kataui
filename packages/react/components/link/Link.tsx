@@ -18,7 +18,5 @@ export interface LinkProps extends ComponentPropsWithRef<"a"> {
  * Every <a> prop works too, such as target="_blank" to open it in a new tab.
  */
 export function Link({ variant = "nav", className, ...props }: LinkProps) {
-  return (
-    <a className={className ? `link ${className}` : "link"} data-variant={variant} {...props} />
-  );
+  return <a className={className ? `link ${className}` : "link"} data-variant={variant} {...props} />;
 }
