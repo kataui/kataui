@@ -48,11 +48,22 @@ A surface that groups related content. Put anything inside: headings get Card's 
 </Card>
 ```
 
-| Prop      | Values                 | Default   |
-| --------- | ---------------------- | --------- |
-| `variant` | `"solid"`, `"outline"` | `"solid"` |
+| Prop         | Values                                               | Default         |
+| ------------ | ---------------------------------------------------- | --------------- |
+| `background` | `"raised"`, `"default"`, `"sunken"`, `"transparent"` | `"transparent"` |
+| `border`     | `true`, `false`                                      | `true`          |
+| `inverse`    | `true`, `false`                                      | `false`         |
 
-`solid` has a raised background and no border. `outline` has a border and no background. Every other `<div>` prop works too.
+`background` uses the background token with the same name: `raised` is the lightest and `sunken` the darkest, in both modes. Every other `<div>` prop works too.
+
+`inverse` switches the card, and everything inside it, to the opposite of the light or dark mode around it. Use it with a `background`. With `transparent`, the text flips but the page behind it doesn't, so it can be hard to read.
+
+```tsx
+<Card background="raised" inverse>
+  <h3>Dark on a light page, light on a dark one</h3>
+  <Button>Button</Button>
+</Card>
+```
 
 ## Icon
 
@@ -65,17 +76,17 @@ An icon from [Tabler](https://tabler.io/icons), sized to the text around it.
 </Button>
 ```
 
-| Prop    | Values                                        | Default  |
-| ------- | --------------------------------------------- | -------- |
-| `icon`  | an icon name, or any other icon component     | required |
-| `label` | what the icon means, for screen readers       | none     |
+| Prop    | Values                                    | Default  |
+| ------- | ----------------------------------------- | -------- |
+| `icon`  | an icon name, or any other icon component | required |
+| `label` | what the icon means, for screen readers   | none     |
 
 Kata UI includes 70 Tabler icons, with Tabler's names (`"arrow-right"`, `"calendar"`, `"x"`…). Your editor suggests them as you type, and the `IconName` type lists them. To use any other icon, pass its component instead:
 
 ```tsx
 import { IconCompass } from "@tabler/icons-react";
 
-<Icon icon={IconCompass} label="Explore" />
+<Icon icon={IconCompass} label="Explore" />;
 ```
 
 Icons from other sets, like Lucide, work the same way and get the same size and stroke.

@@ -2,7 +2,7 @@
 export { Button } from "./components/button/Button.js";
 export type { ButtonColor, ButtonProps, ButtonVariant } from "./components/button/Button.js";
 export { Card } from "./components/card/Card.js";
-export type { CardProps, CardVariant } from "./components/card/Card.js";
+export type { CardBackground, CardProps } from "./components/card/Card.js";
 export { Icon } from "./components/icon/Icon.js";
 export type { IconName, IconProps } from "./components/icon/Icon.js";
 export { Input } from "./components/input/Input.js";

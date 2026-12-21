@@ -12,14 +12,14 @@ export function StackPage() {
 
       <Stack gap={1}>
         <Stack direction="row" gap={0.5}>
-          <Card style={stackItem} variant="outline" />
-          <Card style={stackItem} variant="outline" />
-          <Card style={stackItem} variant="outline" />
+          <Card style={stackItem} />
+          <Card style={stackItem} />
+          <Card style={stackItem} />
         </Stack>
         <Stack direction="row" gap={0.5}>
-          <Card style={stackItem} variant="outline" />
-          <Card style={stackItem} variant="outline" />
-          <Card style={stackItem} variant="outline" />
+          <Card style={stackItem} />
+          <Card style={stackItem} />
+          <Card style={stackItem} />
         </Stack>
       </Stack>
     </Stack>

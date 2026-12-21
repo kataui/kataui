@@ -75,6 +75,10 @@ A browser only downloads a font file when text on the page uses it, so Onest and
 
 Set `data-color-scheme="light"` or `"dark"` on `<html>` (or any element). Without it, colors follow the system setting.
 
+Every color token uses `light-dark()`, so it follows the CSS `color-scheme` of the element that uses it. That's how part of a page can be in the other mode, components included.
+
+Alongside the mode, `colors.css` sets `--kata-color-scheme` to it and `--kata-color-scheme-inverse` to its opposite. Card's `inverse` uses them to switch to the opposite mode. They aren't tokens, so don't override them.
+
 ## Browser support
 
 Chrome 131, Edge 131, Firefox 133 and Safari 18, or newer. Kata UI's colors use relative colors (`oklch(from …)`), including ones based on the text color (`currentColor`), and `light-dark()`, which older browsers don't have.

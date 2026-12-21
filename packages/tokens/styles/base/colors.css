@@ -84,11 +84,31 @@
 }
 
 /* Light or dark mode for a page or part of one:
-   <html data-color-scheme="dark">. No attribute = follow the system. */
+   <html data-color-scheme="dark">. No attribute = follow the system.
+
+   Every place that sets the mode also records it and its opposite, for components
+   that switch to the opposite mode, such as Card with inverse. CSS can't ask for the
+   mode an element is in, so these two carry it. They're not tokens: don't override them. */
+:root {
+  --kata-color-scheme: light;
+  --kata-color-scheme-inverse: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --kata-color-scheme: dark;
+    --kata-color-scheme-inverse: light;
+  }
+}
+
 [data-color-scheme="light"] {
   color-scheme: light;
+  --kata-color-scheme: light;
+  --kata-color-scheme-inverse: dark;
 }
 
 [data-color-scheme="dark"] {
   color-scheme: dark;
+  --kata-color-scheme: dark;
+  --kata-color-scheme-inverse: light;
 }

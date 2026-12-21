@@ -1,10 +1,10 @@
 /*
-  Card's layout and variants. Its colors are tokens in @kataui/tokens
+  Card's layout, background, border and inverse. Its colors are tokens in @kataui/tokens
   (styles/components/card.css).
 
-  Each variant picks its tokens into these local variables:
+  The props pick tokens into these local variables:
     --card-background, --card-border
-  Both variants keep a 1px border (transparent on solid), so they're the same size.
+  Without a border the card keeps a transparent 1px one, so it's the same size either way.
 */
 
 .card {
@@ -12,7 +12,7 @@
   border: 1px solid var(--card-border, transparent);
   border-radius: 0.1875rem;
   box-sizing: border-box;
-  color: var(--card-color-foreground);
+  color: var(--card-color-foreground-default);
   display: flex;
   flex-direction: column;
   font-family: var(--font-family-default);
@@ -22,12 +22,42 @@
   padding: 1.5rem;
 }
 
-.card[data-variant="solid"] {
-  --card-background: var(--card-color-solid-background);
+.card[data-background="raised"] {
+  --card-background: var(--card-color-background-raised);
 }
 
-.card[data-variant="outline"] {
-  --card-border: var(--card-color-outline-border);
+.card[data-background="default"] {
+  --card-background: var(--card-color-background-default);
+}
+
+.card[data-background="sunken"] {
+  --card-background: var(--card-color-background-sunken);
+}
+
+.card[data-border] {
+  --card-border: var(--card-color-border-default);
+}
+
+/*
+  inverse: the card switches to the opposite mode. Every color token uses light-dark(),
+  so the card's own colors and every component inside it follow.
+
+  The mode around the card is in --kata-color-scheme and its opposite in
+  --kata-color-scheme-inverse (see @kataui/tokens colors.css). Inside the card the two
+  swap, so an inverse card inside this one switches back. The swap happens on the wrapper
+  around the children, not on the card itself: there, each variable would point at the other.
+*/
+.card[data-inverse] {
+  color-scheme: var(--kata-color-scheme-inverse);
+  --card-inside-scheme: var(--kata-color-scheme-inverse);
+  --card-inside-scheme-inverse: var(--kata-color-scheme);
+}
+
+/* Takes no space, so the children still lay out as the card's own. */
+.card-inverse-content {
+  display: contents;
+  --kata-color-scheme: var(--card-inside-scheme);
+  --kata-color-scheme-inverse: var(--card-inside-scheme-inverse);
 }
 
 /*
@@ -35,7 +65,7 @@
   so an app's own class on the element always wins.
 */
 .card :where(h1, h2, h3, h4, h5, h6) {
-  color: var(--card-color-heading);
+  color: var(--card-color-foreground-strong);
   font-family: var(--font-family-heading);
   font-size: var(--font-size-xlarge);
   font-weight: 600;

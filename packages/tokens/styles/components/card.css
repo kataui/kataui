@@ -1,17 +1,21 @@
 /*
   Card's color tokens (theme layer: they change with light and dark mode).
-  Named component first: card.color.<variant>.<part>, or card.color.<part>
-  when both variants share it.
+  Named component first, then the part: card.color.<part>.<level>.
+  Each one points to the semantic token with the same last two names.
 
-  solid has a background and no border; outline has a border and no background.
+  Card's background prop picks one of the three backgrounds (or none, for transparent).
+  An inverse card needs no tokens of its own: it switches to the opposite mode, so these
+  same tokens give it, and everything inside it, the opposite colors.
 
   To change one card color everywhere, override its token on :root:
-    --card-color-solid-background: var(--color-background-sunken);
+    --card-color-background-raised: var(--color-background-sunken);
 */
 
 :root {
-  --card-color-solid-background: var(--color-background-raised);
-  --card-color-outline-border: var(--color-border-default);
-  --card-color-heading: var(--color-foreground-strong);
-  --card-color-foreground: var(--color-foreground-default);
+  --card-color-background-raised: var(--color-background-raised);
+  --card-color-background-default: var(--color-background-default);
+  --card-color-background-sunken: var(--color-background-sunken);
+  --card-color-border-default: var(--color-border-default);
+  --card-color-foreground-strong: var(--color-foreground-strong);
+  --card-color-foreground-default: var(--color-foreground-default);
 }
