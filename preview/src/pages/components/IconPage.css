@@ -1,0 +1,4 @@
+/* 0.875rem text: the icon is 17.5px, with a 1.53px stroke. */
+.icon-page-small {
+  font-size: var(--font-size-small);
+}

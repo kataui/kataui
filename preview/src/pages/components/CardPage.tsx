@@ -1,5 +1,5 @@
 import { Button, Card, Input, Stack, type CardVariant } from "@kataui/react";
-import { ComponentTokenTable, type TokenGroup } from "./ComponentTokenTable.tsx";
+import { ComponentTokenTable, type TokenGroup } from "../../components/ComponentTokenTable.tsx";
 
 const schemes = ["light", "dark"] as const;
 const variants: CardVariant[] = ["solid", "outline"];
@@ -37,15 +37,15 @@ const groups: TokenGroup[] = [
   },
 ];
 
-export function CardSection() {
+export function CardPage() {
   return (
     <Stack gap={1.5} id="card">
-      <h3>Card</h3>
+      <h1>Card</h1>
 
       <div className="panels">
         {schemes.map((scheme) => (
           <div key={scheme} className="panel" data-color-scheme={scheme}>
-            <h5>{scheme === "light" ? "Light mode" : "Dark mode"}</h5>
+            <h3>{scheme === "light" ? "Light mode" : "Dark mode"}</h3>
             <Stack direction="row" gap={1.5} style={{ flexWrap: "wrap" }}>
               {variants.map((variant) => (
                 <Example key={variant} variant={variant} />

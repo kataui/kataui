@@ -1,15 +1,15 @@
 /* Full width, with a line under the header and under each row, as in Figma. */
-.font-token-table {
+.typography-page-table {
   white-space: nowrap;
   width: 100%;
 }
 
-.font-token-table tr {
+.typography-page-table tr {
   border-bottom: 1px solid var(--color-border-default);
 }
 
 /* "Ag" in the token's font or size. */
-.font-token-sample {
+.typography-page-sample {
   color: var(--color-foreground-strong);
   display: block;
   font-size: 1.5rem;

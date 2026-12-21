@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { Link, type LinkVariant, Stack } from "@kataui/react";
-import { ComponentTokenTable, type TokenGroup } from "./ComponentTokenTable.tsx";
-import { PreviewTable } from "./PreviewTable.tsx";
+import { ComponentTokenTable, type TokenGroup } from "../../components/ComponentTokenTable.tsx";
+import { PreviewTable } from "../../components/PreviewTable.tsx";
 
 // nav first: it's the default. Same order as Figma.
 const variants: LinkVariant[] = ["nav", "inline"];
@@ -47,15 +47,15 @@ const groups: TokenGroup[] = variants.flatMap((variant) =>
   })),
 );
 
-export function LinkSection() {
+export function LinkPage() {
   return (
     <Stack gap={1.5} id="link">
-      <h3>Link</h3>
+      <h1>Link</h1>
 
       <div className="panels">
         {schemes.map((scheme) => (
           <div key={scheme} className="panel" data-color-scheme={scheme}>
-            <h5>{scheme === "light" ? "Light mode" : "Dark mode"}</h5>
+            <h3>{scheme === "light" ? "Light mode" : "Dark mode"}</h3>
             <PreviewTable>
               <thead>
                 <tr>

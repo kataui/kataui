@@ -1,48 +1,24 @@
 import { Stack } from "@kataui/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { NavLink } from "react-router";
+import { pageGroups } from "../../pages/navigation.tsx";
 import { Logo } from "../Logo.tsx";
 import "./PageSideNav.css";
 
-/** Each link jumps to the section with that id on the page. */
-const groups = [
-  {
-    heading: "Tokens",
-    links: [
-      { id: "colors", label: "Colors" },
-      { id: "fonts", label: "Fonts" },
-    ],
-  },
-  {
-    heading: "Components",
-    links: [
-      { id: "button", label: "Button" },
-      { id: "card", label: "Card" },
-      { id: "icon", label: "Icon" },
-      { id: "input", label: "Input" },
-      { id: "link", label: "Link" },
-      { id: "stack", label: "Stack" },
-      { id: "textarea", label: "Textarea" },
-    ],
-  },
-];
-
-function SectionLinks({ currentId, onNavigate }: { currentId?: string; onNavigate?: () => void }) {
+/** One link per page, in the groups from pages/navigation.tsx. The page you're on is highlighted. */
+function PageLinks({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <nav aria-label="Sections" className="page-side-nav">
-      {groups.map((group) => (
+    <nav aria-label="Pages" className="page-side-nav">
+      {pageGroups.map((group) => (
         <Stack gap={0.75} key={group.heading}>
           <h6 className="page-side-nav-section-heading">{group.heading}</h6>
           <ul className="page-side-nav-list">
-            {group.links.map((link) => (
-              <li key={link.id}>
-                <a
-                  aria-current={link.id === currentId ? "location" : undefined}
-                  className="page-side-nav-link"
-                  href={`#${link.id}`}
-                  onClick={onNavigate}
-                >
-                  {link.label}
-                </a>
+            {group.pages.map((page) => (
+              <li key={page.path}>
+                {/* NavLink sets aria-current="page" on the page you're on. */}
+                <NavLink className="page-side-nav-link" end onClick={onNavigate} to={page.path}>
+                  {page.label}
+                </NavLink>
               </li>
             ))}
           </ul>
@@ -50,51 +26,6 @@ function SectionLinks({ currentId, onNavigate }: { currentId?: string; onNavigat
       ))}
     </nav>
   );
-}
-
-/**
- * Finds the section at the top of the window, for the link highlight.
- * The last section counts once the page is scrolled to the end.
- */
-function useCurrentSection() {
-  const [currentId, setCurrentId] = useState<string>();
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const sections = groups
-      .flatMap((group) => group.links)
-      .map(({ id }) => document.getElementById(id))
-      .filter((section) => section !== null);
-    let top = 0;
-
-    function updateSection() {
-      const atEnd =
-        window.scrollY > 0 && window.scrollY + root.clientHeight >= root.scrollHeight - 1;
-      const current = atEnd
-        ? sections.at(-1)
-        : sections.findLast((section) => section.getBoundingClientRect().top <= top);
-      setCurrentId(current?.id);
-    }
-
-    function updateLayout() {
-      // Match native anchor jumps, allowing for fractional pixels at the landing position.
-      top = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + 1;
-      updateSection();
-    }
-
-    updateLayout();
-    const observer = new ResizeObserver(updateLayout);
-    observer.observe(document.body);
-    window.addEventListener("resize", updateLayout);
-    window.addEventListener("scroll", updateSection, { passive: true });
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", updateLayout);
-      window.removeEventListener("scroll", updateSection);
-    };
-  }, []);
-
-  return currentId;
 }
 
 /**
@@ -107,7 +38,6 @@ export function PageSideNav({ mobile = false }: { mobile?: boolean }) {
 
 function Sidebar() {
   const sidebar = useRef<HTMLElement>(null);
-  const currentId = useCurrentSection();
 
   useEffect(() => {
     const element = sidebar.current!;
@@ -129,20 +59,19 @@ function Sidebar() {
 
   return (
     <aside className="page-sidebar" ref={sidebar}>
-      <SectionLinks currentId={currentId} />
+      <PageLinks />
     </aside>
   );
 }
 
 function MenuDrawer() {
   const drawer = useRef<HTMLDialogElement>(null);
-  const currentId = useCurrentSection();
 
   function open() {
     const menu = drawer.current!;
     menu.showModal();
     // On short screens the current link may be below the fold.
-    menu.querySelector('[aria-current="location"]')?.scrollIntoView({ block: "nearest" });
+    menu.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" });
   }
 
   function close() {
@@ -187,7 +116,7 @@ function MenuDrawer() {
             </button>
             <Logo className="page-drawer-logo" />
           </div>
-          <SectionLinks currentId={currentId} onNavigate={close} />
+          <PageLinks onNavigate={close} />
         </div>
       </dialog>
     </>

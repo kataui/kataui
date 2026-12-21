@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { Input, Stack } from "@kataui/react";
-import { ComponentTokenTable, type TokenGroup } from "./ComponentTokenTable.tsx";
-import { PreviewTable } from "./PreviewTable.tsx";
+import { ComponentTokenTable, type TokenGroup } from "../../components/ComponentTokenTable.tsx";
+import { PreviewTable } from "../../components/PreviewTable.tsx";
 
 const schemes = ["light", "dark"] as const;
 const contents = ["empty", "filled"] as const;
@@ -76,15 +76,15 @@ const groups: TokenGroup[] = [
   },
 ];
 
-export function InputSection() {
+export function InputPage() {
   return (
     <Stack gap={1.5} id="input">
-      <h3>Input</h3>
+      <h1>Input</h1>
 
       <div className="panels">
         {schemes.map((scheme) => (
           <div key={scheme} className="panel" data-color-scheme={scheme}>
-            <h5>{scheme === "light" ? "Light mode" : "Dark mode"}</h5>
+            <h3>{scheme === "light" ? "Light mode" : "Dark mode"}</h3>
             <PreviewTable>
               <thead>
                 <tr>

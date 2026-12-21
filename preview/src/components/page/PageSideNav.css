@@ -51,7 +51,7 @@
   padding-block: 0.1875rem;
 }
 
-.page-side-nav-link[aria-current="location"] {
+.page-side-nav-link[aria-current] {
   background: color-mix(in oklch, var(--color-foreground-strong) 9%, transparent);
   color: var(--color-foreground-strong);
   font-weight: 600;

@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { Logo } from "../Logo.tsx";
 import { PageHeaderThemeSwitcher } from "./PageHeaderThemeSwitcher.tsx";
 import { PageSideNav } from "./PageSideNav.tsx";
@@ -14,10 +15,10 @@ export function PageHeader() {
       <div className="page-header-content">
         <div className="page-header-start">
           <PageSideNav mobile />
-          <a className="page-header-logo" href="#">
+          <Link className="page-header-logo" to="/">
             <Logo size={24} />
             <span className="page-header-logotype">Kata UI</span>
-          </a>
+          </Link>
         </div>
         <PageHeaderThemeSwitcher />
       </div>

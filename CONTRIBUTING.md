@@ -122,11 +122,10 @@ Update the documentation alongside the code.
   show how to provide a label.
 - In the [tokens README](packages/tokens/README.md), document changes to shared tokens and
   show how an app can override them. Update the [root README](README.md) if setup changes.
-- In the preview, add or update the component's section. Follow
-  [ButtonSection.tsx](preview/src/components/ButtonSection.tsx) for variants, states, and
-  token tables. Register new sections in [App.tsx](preview/src/App.tsx) and add a matching
-  link in [PageSideNav.tsx](preview/src/components/page/PageSideNav.tsx). The link ID must
-  match the section ID.
+- In the preview, add or update the component's page in `preview/src/pages/components/`.
+  Follow [ButtonPage.tsx](preview/src/pages/components/ButtonPage.tsx) for variants, states,
+  and token tables. Add new pages to [navigation.tsx](preview/src/pages/navigation.tsx), which
+  gives each page its route and its link in the side nav.
 
 ## Validation
 

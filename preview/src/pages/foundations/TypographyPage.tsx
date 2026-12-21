@@ -1,10 +1,10 @@
 import { Stack } from "@kataui/react";
-import fontsCss from "../../../packages/tokens/styles/base/fonts.css?raw";
-import { PreviewTable } from "./PreviewTable.tsx";
-import "./FontTokenSection.css";
+import fontsCss from "../../../../packages/tokens/styles/base/fonts.css?raw";
+import { PreviewTable } from "../../components/PreviewTable.tsx";
+import "./TypographyPage.css";
 
 /*
-  Reads the font tokens straight from fonts.css, so this section always matches
+  Reads the font tokens straight from fonts.css, so this page always matches
   the code. Names are shown as Figma and the docs write them: font.family.onest.
   Comments are dropped first: they hold override examples that look like tokens.
 */
@@ -51,7 +51,7 @@ const sizes = tokens
 function Sample({ family, size }: { family?: string; size?: string }) {
   return (
     <span
-      className="font-token-sample"
+      className="typography-page-sample"
       style={{
         fontFamily: family ? `var(${family})` : undefined,
         fontSize: size ? `var(${size})` : undefined,
@@ -62,11 +62,11 @@ function Sample({ family, size }: { family?: string; size?: string }) {
   );
 }
 
-export function FontTokenSection() {
+export function TypographyPage() {
   return (
-    <Stack gap={1.5} id="fonts">
+    <Stack gap={1.5} id="typography">
       <Stack gap={0.5}>
-        <h3>Fonts</h3>
+        <h1>Typography</h1>
         <p>
           Onest and Martian Mono come with @kataui/tokens, from Fontsource. They're served from the
           app's own site, and only downloaded when text uses them. To use other fonts, override the
@@ -75,8 +75,8 @@ export function FontTokenSection() {
       </Stack>
 
       <Stack gap={0.5}>
-        <h4>Primitive</h4>
-        <PreviewTable className="font-token-table">
+        <h2>Primitive</h2>
+        <PreviewTable className="typography-page-table">
           <thead>
             <tr>
               <th></th>
@@ -101,8 +101,8 @@ export function FontTokenSection() {
       </Stack>
 
       <Stack gap={0.5}>
-        <h4>Semantic</h4>
-        <PreviewTable className="font-token-table">
+        <h2>Semantic</h2>
+        <PreviewTable className="typography-page-table">
           <thead>
             <tr>
               <th></th>
@@ -131,8 +131,8 @@ export function FontTokenSection() {
       </Stack>
 
       <Stack gap={0.5}>
-        <h4>Responsive</h4>
-        <PreviewTable className="font-token-table">
+        <h2>Responsive</h2>
+        <PreviewTable className="typography-page-table">
           <thead>
             <tr>
               <th></th>

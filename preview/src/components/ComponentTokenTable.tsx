@@ -239,11 +239,11 @@ export function ComponentTokenTable({
 }) {
   return (
     <Stack gap={0.5}>
-      <h4>Tokens</h4>
+      <h2>Tokens</h2>
       <div className="panels">
         {(["light", "dark"] as const).map((mode) => (
           <div key={mode} className="panel" data-color-scheme={mode}>
-            <h5>{mode === "light" ? "Light mode tokens" : "Dark mode tokens"}</h5>
+            <h3>{mode === "light" ? "Light mode tokens" : "Dark mode tokens"}</h3>
             <TokenTable groups={groups} mode={mode} columns={columns} />
           </div>
         ))}

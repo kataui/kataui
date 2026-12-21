@@ -1,6 +1,6 @@
 /* Styles for the preview page only. Colors and fonts come from Kata UI's tokens. */
 
-/* Menu links glide to their section instead of jumping.
+/* Links within a page glide instead of jumping (see ScrollToLocation in App.tsx).
    Not for people who asked their system to reduce motion. */
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -8,7 +8,7 @@
   }
 }
 
-/* PageHeader's height. Section links land just below it. */
+/* PageHeader's height. Links to a #section land just below it. */
 html {
   --preview-header-height: 4.25rem;
   scroll-padding-top: calc(var(--preview-header-height) + 1rem);
@@ -53,29 +53,29 @@ h6 {
   line-height: 1.2;
 }
 
-/* The page title. */
+/* The page title: Kata UI, Colors, Button… */
 h1 {
   font-size: 2.5rem;
 }
 
-/* The two groups, as in the side nav: Tokens and Components. */
+/* Parts of a page: Primitive colors, Tokens… */
 h2 {
   border-bottom: 1px solid var(--color-border-default);
   font-size: 2rem;
   padding-bottom: 0.75rem;
 }
 
-/* One section: Colors, Fonts, Button, Card… */
+/* The heading inside a panel: Light mode, Dark mode tokens… */
 h3 {
   font-size: 1.5rem;
 }
 
-/* Parts of a section include Tokens and Neutral scale. */
+/* A heading inside an example, such as the one in Card. */
 h4 {
   font-size: 1.125rem;
 }
 
-/* The heading inside a panel: Light mode, Dark mode tokens… */
+/* Not used yet. */
 h5 {
   font-size: 1rem;
 }
