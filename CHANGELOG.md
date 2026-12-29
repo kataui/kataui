@@ -28,6 +28,7 @@
 - Button and Input use the font size and line height tokens instead of fixed values.
 - Button has a 0.5rem gap between an icon and its text.
 - Button, Card, Input, Textarea and the Link focus ring have a 0.25rem border radius (was 0.1875rem).
+- Fonts: Onest and Martian Mono are updated to Fontsource 6. Martian Mono now has its own `→`, which used to come from a system font.
 
 ## 0.3.0 (2026-12-17)
 
