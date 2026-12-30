@@ -12,7 +12,8 @@
   text-decoration: none;
 }
 
-.link[data-variant="inline"] {
+/* :where() keeps the variants weak, so an app's own class on the link still wins. */
+.link:where([data-variant="inline"]) {
   text-decoration: underline;
 }
 
@@ -22,7 +23,7 @@
   color: var(--link-color-foreground-hover);
 }
 
-.link[data-variant="nav"]:hover {
+.link:where([data-variant="nav"]):hover {
   text-decoration: underline;
 }
 

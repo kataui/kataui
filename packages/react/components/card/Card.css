@@ -1,17 +1,15 @@
 /*
   Card's layout, background, border and inverse. Its colors are tokens in @kataui/tokens
-  (styles/components/card.css).
+  (styles/components/card.css). Change them there, not here.
 
-  The props pick tokens into these local variables:
-    --card-background, --card-border
-  The border prop is a width in pixels (default 1). Card.tsx passes any width other than 0
-  or 1 as --card-border-width. With border 0 the card keeps a transparent 1px border, so
-  it's the same size as with 1. Wider borders make the card grow by the extra width.
+  --card-border-width isn't a token: Card.tsx sets it on every card, from the border prop
+  (a width in pixels, default 1). With border 0 the card keeps a transparent 1px border,
+  so it's the same size as with 1. Wider borders make the card grow by the extra width.
 */
 
 .card {
-  background: var(--card-background, transparent);
-  border: var(--card-border-width, 1px) solid var(--card-border, transparent);
+  background: transparent;
+  border: var(--card-border-width) solid var(--card-color-border-default);
   border-radius: 0.25rem;
   box-sizing: border-box;
   color: var(--card-color-foreground-default);
@@ -24,20 +22,25 @@
   padding: 1.5rem;
 }
 
-.card[data-background="raised"] {
-  --card-background: var(--card-color-background-raised);
+/*
+  The background and border props. Each color uses its token directly: a variable in
+  between would pass down to a card inside this one and change how it looks.
+  :where() keeps these rules weak, so an app's own class on the card still wins.
+*/
+.card:where([data-background="raised"]) {
+  background: var(--card-color-background-raised);
 }
 
-.card[data-background="default"] {
-  --card-background: var(--card-color-background-default);
+.card:where([data-background="default"]) {
+  background: var(--card-color-background-default);
 }
 
-.card[data-background="sunken"] {
-  --card-background: var(--card-color-background-sunken);
+.card:where([data-background="sunken"]) {
+  background: var(--card-color-background-sunken);
 }
 
-.card:not([data-border="0"]) {
-  --card-border: var(--card-color-border-default);
+.card:where([data-border="0"]) {
+  border-color: transparent;
 }
 
 /*

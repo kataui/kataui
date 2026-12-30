@@ -8,7 +8,7 @@ export type StackJustify = "start" | "center" | "end" | "space-between" | "space
 export interface StackProps extends ComponentPropsWithRef<"div"> {
   /** Which way the children flow. Defaults to column. */
   direction?: StackDirection;
-  /** Space between the children, in rem: gap={1} → 1rem. */
+  /** Space between the children, in rem: gap={1} → 1rem. Defaults to 0. */
   gap?: number;
   /** Where the children sit across the direction: up and down in a row, left and right in a column. Defaults to stretch. */
   align?: StackAlign;
@@ -20,10 +20,11 @@ export interface StackProps extends ComponentPropsWithRef<"div"> {
  * Lays its children out in a column or a row, with even space between them.
  * direction, align and justify become data attributes, which Stack.css reads.
  * gap goes into the --stack-gap variable, so any value works without a class per size.
+ * Every stack sets its own, so a stack inside another one keeps its own gap.
  */
 export function Stack({
   direction = "column",
-  gap,
+  gap = 0,
   align = "stretch",
   justify = "start",
   className,
@@ -36,7 +37,7 @@ export function Stack({
       data-direction={direction}
       data-align={align}
       data-justify={justify}
-      style={gap === undefined ? style : ({ "--stack-gap": `${gap}rem`, ...style } as CSSProperties)}
+      style={{ "--stack-gap": `${gap}rem`, ...style } as CSSProperties}
       {...props}
     />
   );

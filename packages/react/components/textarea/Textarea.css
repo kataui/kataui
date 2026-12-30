@@ -27,7 +27,8 @@
   opacity: 1;
 }
 
-.textarea:hover:not(:disabled) {
+/* :where() lets an app's own .my-textarea:hover win. */
+.textarea:hover:where(:not(:disabled)) {
   border-color: var(--textarea-color-border-hover);
 }
 

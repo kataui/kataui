@@ -25,7 +25,9 @@ export interface CardProps extends ComponentPropsWithRef<"div"> {
 /**
  * A surface that groups related content. Put anything inside: headings get
  * Card's heading color and font, everything else its text color.
- * The props become data attributes, which Card.css reads.
+ * The props become data attributes, which Card.css reads. The border's width also goes
+ * into the --card-border-width variable, so any width works. With border 0 it stays 1px,
+ * and Card.css makes it transparent.
  */
 export function Card({
   background = "transparent",
@@ -38,8 +40,6 @@ export function Card({
 }: CardProps) {
   // true and false are shorthands for 1 and 0. Negative widths mean no border.
   const width = border === true ? 1 : border === false ? 0 : Math.max(0, border);
-  // 1px is Card.css's default, so only other widths need the variable.
-  const widthStyle = width > 0 && width !== 1 ? ({ "--card-border-width": `${width}px` } as CSSProperties) : null;
 
   return (
     <div
@@ -47,7 +47,7 @@ export function Card({
       data-background={background}
       data-border={width}
       data-inverse={inverse || undefined}
-      style={widthStyle ? { ...widthStyle, ...style } : style}
+      style={{ "--card-border-width": `${width || 1}px`, ...style } as CSSProperties}
       {...props}
     >
       {/* Passes the opposite mode on to what's inside. Takes no space: see Card.css. */}

@@ -1,54 +1,55 @@
 /*
   Stack's layout. It has no colors, so it has no tokens file.
-  --stack-gap comes from the gap prop (gap={1} → 1rem). Without it, there's no gap.
+  --stack-gap isn't a token: Stack.tsx sets it on every stack, from the gap prop.
+  :where() keeps the rules for the props weak, so an app's own class on the stack still wins.
 */
 
 .stack {
   display: flex;
   flex-direction: column;
-  gap: var(--stack-gap, 0);
+  gap: var(--stack-gap);
 }
 
-.stack[data-direction="row"] {
+.stack:where([data-direction="row"]) {
   flex-direction: row;
 }
 
 /*
   align and justify. Their values are the CSS ones. The defaults, stretch and start, are
-  what flexbox does anyway. They have no rules here, so an app's own class can still set them.
+  what flexbox does anyway, so they have no rules here.
 */
-.stack[data-align="start"] {
+.stack:where([data-align="start"]) {
   align-items: start;
 }
 
-.stack[data-align="center"] {
+.stack:where([data-align="center"]) {
   align-items: center;
 }
 
-.stack[data-align="end"] {
+.stack:where([data-align="end"]) {
   align-items: end;
 }
 
-.stack[data-align="baseline"] {
+.stack:where([data-align="baseline"]) {
   align-items: baseline;
 }
 
-.stack[data-justify="center"] {
+.stack:where([data-justify="center"]) {
   justify-content: center;
 }
 
-.stack[data-justify="end"] {
+.stack:where([data-justify="end"]) {
   justify-content: end;
 }
 
-.stack[data-justify="space-between"] {
+.stack:where([data-justify="space-between"]) {
   justify-content: space-between;
 }
 
-.stack[data-justify="space-around"] {
+.stack:where([data-justify="space-around"]) {
   justify-content: space-around;
 }
 
-.stack[data-justify="space-evenly"] {
+.stack:where([data-justify="space-evenly"]) {
   justify-content: space-evenly;
 }

@@ -27,7 +27,8 @@
   opacity: 1;
 }
 
-.input:hover:not(:disabled) {
+/* :where() lets an app's own .my-input:hover win. */
+.input:hover:where(:not(:disabled)) {
   border-color: var(--input-color-border-hover);
 }
 
