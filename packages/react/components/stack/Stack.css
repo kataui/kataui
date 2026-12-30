@@ -12,3 +12,43 @@
 .stack[data-direction="row"] {
   flex-direction: row;
 }
+
+/*
+  align and justify. Their values are the CSS ones. The defaults, stretch and start, are
+  what flexbox does anyway. They have no rules here, so an app's own class can still set them.
+*/
+.stack[data-align="start"] {
+  align-items: start;
+}
+
+.stack[data-align="center"] {
+  align-items: center;
+}
+
+.stack[data-align="end"] {
+  align-items: end;
+}
+
+.stack[data-align="baseline"] {
+  align-items: baseline;
+}
+
+.stack[data-justify="center"] {
+  justify-content: center;
+}
+
+.stack[data-justify="end"] {
+  justify-content: end;
+}
+
+.stack[data-justify="space-between"] {
+  justify-content: space-between;
+}
+
+.stack[data-justify="space-around"] {
+  justify-content: space-around;
+}
+
+.stack[data-justify="space-evenly"] {
+  justify-content: space-evenly;
+}

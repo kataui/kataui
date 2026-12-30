@@ -1,0 +1,58 @@
+/* Full width, with a line under the header and under each row, like the token tables. */
+.stack-page-props {
+  width: 100%;
+}
+
+.stack-page-props tr {
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+/* The area a Stack fills, so you can see where its children sit in it. */
+.stack-page-area {
+  border: 1px dashed var(--color-border-default);
+  border-radius: 0.25rem;
+  padding: 0.5rem;
+}
+
+.stack-page-item {
+  background: var(--color-background-raised);
+  border: 1px solid var(--color-border-default);
+  border-radius: 0.25rem;
+  color: var(--color-foreground-strong);
+  padding: 0.25rem 0.75rem;
+}
+
+/* Different text sizes, so the items differ in height and width. */
+.stack-page-item-small {
+  font-size: var(--font-size-small);
+}
+
+.stack-page-item-large {
+  font-size: 1.75rem;
+}
+
+/* One row per value. The demos share the space the first column leaves. */
+.stack-page-values {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.stack-page-values th:first-child {
+  width: 9rem;
+}
+
+.stack-page-values td {
+  font-size: 1rem;
+}
+
+.stack-page-values :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.stack-page-align {
+  min-width: 40rem;
+}
+
+.stack-page-justify {
+  min-width: 34rem;
+}

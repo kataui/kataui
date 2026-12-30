@@ -148,10 +148,23 @@ Lays its children out in a column or a row, with even space between them.
 </Stack>
 ```
 
-| Prop        | Values              | Default    |
-| ----------- | ------------------- | ---------- |
-| `direction` | `"column"`, `"row"` | `"column"` |
-| `gap`       | a number, in rem    | no gap     |
+| Prop        | Values                                                                                | Default     |
+| ----------- | ------------------------------------------------------------------------------------- | ----------- |
+| `direction` | `"column"`, `"row"`                                                                   | `"column"`  |
+| `gap`       | a number, in rem                                                                      | no gap      |
+| `align`     | `"stretch"`, `"start"`, `"center"`, `"end"`, `"baseline"`                             | `"stretch"` |
+| `justify`   | `"start"`, `"center"`, `"end"`, `"space-between"`, `"space-around"`, `"space-evenly"` | `"start"`   |
+
+`justify` places the children along the Stack's direction, and `align` places them across it. In a row, `justify` is left and right, and `align` is up and down. In a column, it's the other way around. The values work as they do in CSS, for `justify-content` and `align-items`.
+
+```tsx
+<Stack direction="row" gap={1} align="center" justify="space-between">
+  <h2>Projects</h2>
+  <Button>New project</Button>
+</Stack>
+```
+
+`align="baseline"` lines up the text in a row, even when the sizes differ. `justify` only shows when there's room to spare, so in a column the Stack needs a height.
 
 Every other `<div>` prop works too (`className`, `style`…).
 

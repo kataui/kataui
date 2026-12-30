@@ -19,6 +19,7 @@
 
 - Icon component: 70 Tabler icons by name, or any icon component. `@tabler/icons-react` is now a dependency of `@kataui/react`.
 - Card: `background` (raised, default, sunken, transparent), `border` and `inverse` props. `border` is a width in pixels (default 1, `0` for none). `border` on its own means 1 and `border={false}` means 0.
+- Stack: `align` (stretch, start, center, end, baseline) and `justify` (start, center, end, space-between, space-around, space-evenly) props. The defaults, stretch and start, look the same as before.
 - Tokens: `--card-color-background-default`, `--card-color-background-sunken`.
 - Tokens: inverse colors (`--color-background-inverse-*`, `--color-foreground-inverse-*`, `--color-border-inverse-default`, `--color-focus-ring-inverse-default`).
 - Tokens: `--kata-color-scheme` and `--kata-color-scheme-inverse`.

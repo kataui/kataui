@@ -10,6 +10,6 @@ export type { InputProps } from "./components/input/Input.js";
 export { Link } from "./components/link/Link.js";
 export type { LinkProps, LinkVariant } from "./components/link/Link.js";
 export { Stack } from "./components/stack/Stack.js";
-export type { StackDirection, StackProps } from "./components/stack/Stack.js";
+export type { StackAlign, StackDirection, StackJustify, StackProps } from "./components/stack/Stack.js";
 export { Textarea } from "./components/textarea/Textarea.js";
 export type { TextareaProps } from "./components/textarea/Textarea.js";
