@@ -4,6 +4,12 @@ Kata UI is an open-source design system foundation with matching component libra
 and React. Built on CSS variables, it lets you customize everything from colors and
 typography to individual component styles, with light and dark modes built in.
 
+**npm**
+
+[![@kataui/react version on npm](https://img.shields.io/npm/v/%40kataui%2Freact?label=%40kataui%2Freact&color=1f2121)](https://www.npmjs.com/package/@kataui/react) [![@kataui/tokens version on npm](https://img.shields.io/npm/v/%40kataui%2Ftokens?label=%40kataui%2Ftokens&color=1f2121)](https://www.npmjs.com/package/@kataui/tokens)
+
+**Documentation**
+
 [React components](packages/react/README.md) · [Design tokens](packages/tokens/README.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 ## Installation
