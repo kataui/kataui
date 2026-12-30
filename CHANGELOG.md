@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 (unreleased)
+## 0.4.0 (2026-12-30)
 
 ### Breaking changes
 
@@ -26,7 +26,7 @@
 
 ### Changed
 
-- Button and Input use the font size and line height tokens instead of fixed values.
+- Button, Card and Input use the font size and line height tokens instead of fixed values. On small screens, their text is now 15px instead of 16px.
 - Button has a 0.5rem gap between an icon and its text.
 - Button, Card, Input, Textarea and the Link focus ring have a 0.25rem border radius (was 0.1875rem).
 - Fonts: Onest and Martian Mono are updated to Fontsource 6. Martian Mono now has its own `→`, which used to come from a system font.
@@ -35,7 +35,8 @@
 
 - Card: a card inside another card no longer picks up the outer card's background or border.
 - Stack: a stack inside another stack no longer picks up the outer stack's gap. If you relied on that, give the inner stack its own `gap`.
-- Your own class on a component now works in places where it was ignored. A class that did nothing before may start to show:
+- Changing a token on `:root` now works even when your CSS loads before Kata UI's, as it does in new Vite and Next apps. A change that did nothing before may start to show.
+- Your own class on a component now works in places where it was ignored, as long as your CSS loads after Kata UI's. A class that did nothing before may start to show:
   - Stack: `flex-direction`
   - Link: `text-decoration`
   - Button, Input and Textarea: `:hover` styles, such as `.my-button:hover`. Button's `:active` too.

@@ -9,7 +9,7 @@
     .checkout { --button-color-neutral-solid-background-default: … }
 */
 
-:root {
+:where(:root) {
   /* ---------- neutral, outline ---------- */
 
   --button-color-neutral-outline-foreground: var(--color-foreground-strong);

@@ -1,10 +1,10 @@
 # Kata UI
 
-Kata UI is a themeable design system with matching component libraries in Figma and React.
-Built on a foundation of CSS variables, it lets you customize everything from colors and
+Kata UI is an open-source design system foundation with matching component libraries in Figma
+and React. Built on CSS variables, it lets you customize everything from colors and
 typography to individual component styles, with light and dark modes built in.
 
-[React components](packages/react/README.md) · [Design tokens](packages/tokens/README.md) · [Contributing](CONTRIBUTING.md)
+[React components](packages/react/README.md) · [Design tokens](packages/tokens/README.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 ## Installation
 
@@ -58,21 +58,24 @@ Open http://localhost:2703. Edits to components and tokens show right away, with
 
 ```
 packages/
-  tokens/                       @kataui/tokens: the theme as plain CSS variables
-    styles/
-      index.css                 imports the files below
-      base/
-        colors.css              colors: primitive, semantic, theme
-        fonts.css               loads the fonts (Fontsource), says what each is for
-      components/
-        button.css              Button's color tokens
-    scripts/colors.ts           writes the OKLCH · HSL · hex comments in colors.css
   react/                        @kataui/react: React components
-    index.ts                    exports every component
     components/
       button/
+        Button.css              Button's layout and states
         Button.tsx              the component
-        Button.css              its layout and states
+    index.ts                    exports every component
+  tokens/                       @kataui/tokens: the theme as plain CSS variables
+    scripts/
+      colors.ts                 writes the OKLCH · HSL · hex comments in colors.css
+    styles/
+      base/
+        colors.css              colors: primitive, semantic, theme
+        fonts.css               loads the fonts (Fontsource), sets the text styles
+        global.css              removes the default margins and padding
+      components/
+        button.css              Button's color tokens
+      index.css                 imports the files above
+    tokens/                     the color tokens as JSON, one file per mode
 preview/                        the preview page (not published)
 ```
 
@@ -86,3 +89,4 @@ preview/                        the preview page (not published)
 | `npm run colors:check` | Checks color comments and references in token styles            |
 | `npm run typecheck`    | Checks all TypeScript                                           |
 | `npm run format`       | Formats every file with Prettier                                |
+| `npm run format:check` | Fails if any file isn't formatted                               |

@@ -11,7 +11,7 @@
   Run `npm run colors` to refresh the OKLCH, HSL and hex comments.
 */
 
-:root {
+:where(:root) {
   /* 1. Primitive color tokens. */
 
   --color-sand: oklch(0.965 0.002 80); /* oklch(0.965 0.002 80) · hsl(37 9.0% 95.3%) · #F4F3F2 */
@@ -89,13 +89,13 @@
    Every place that sets the mode also records it and its opposite, for components
    that switch to the opposite mode, such as Card with inverse. CSS can't ask for the
    mode an element is in, so these two carry it. They're not tokens: don't override them. */
-:root {
+:where(:root) {
   --kata-color-scheme: light;
   --kata-color-scheme-inverse: dark;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :where(:root) {
     --kata-color-scheme: dark;
     --kata-color-scheme-inverse: light;
   }

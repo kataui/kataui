@@ -1,5 +1,8 @@
 /*
   Load this file with `import "@kataui/tokens"`
+
+  Every file below sets its tokens on :where(:root), which is weaker than :root. So an
+  app's own :root wins, even when its CSS loads before Kata UI's.
 */
 
 @import "./base/colors.css";

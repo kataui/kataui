@@ -11,7 +11,7 @@
     --card-color-background-raised: var(--color-background-sunken);
 */
 
-:root {
+:where(:root) {
   --card-color-background-raised: var(--color-background-raised);
   --card-color-background-default: var(--color-background-default);
   --card-color-background-sunken: var(--color-background-sunken);

@@ -4,11 +4,13 @@ Kata UI's design tokens: colors and fonts as plain CSS variables. `@kataui/react
 
 ## Files
 
-| File                     | What it holds                                         |
-| ------------------------ | ----------------------------------------------------- |
-| `styles/base/colors.css` | Colors in three layers: primitive, semantic and theme |
-| `styles/base/fonts.css`  | Loads the fonts, and says what each one is for        |
-| `styles/index.css`       | Imports both                                          |
+| File                      | What it holds                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| `styles/base/colors.css`  | Colors in three layers: primitive, semantic and theme                           |
+| `styles/base/fonts.css`   | Loads the fonts, and sets the text styles of `body`, headings, `code` and `pre` |
+| `styles/base/global.css`  | Removes the default margins and padding from every element                      |
+| `styles/components/*.css` | Each component's color tokens, such as `card.css`                               |
+| `styles/index.css`        | Imports all the files above                                                     |
 
 ## Using it without React
 
@@ -28,7 +30,7 @@ for the alternate neutral scale. Each of the 17 steps keeps its base color's hue
 and chroma and sets the OKLCH lightness. For example, `--color-neutral-96` has
 96.5% lightness and `--color-neutral-alternate-24` has 24.5%.
 
-To customize both scales, override their base colors on `:root` after importing the tokens.
+To customize both scales, override their base colors on `:root`. This works whether your CSS loads before or after Kata UI's.
 
 ```css
 :root {
@@ -46,6 +48,28 @@ alternate at `--color-neutral`.
   --color-neutral-alternate: var(--color-neutral);
 }
 ```
+
+### One component's colors
+
+Each component has its own color tokens, named after it, like `--card-color-border-default`. They're all in [`styles/components`](https://github.com/kataui/kataui/tree/main/packages/tokens/styles/components).
+
+To change one in your whole app, override it on `:root`. This makes every card's border red:
+
+```css
+:root {
+  --card-color-border-default: red;
+}
+```
+
+To change it in one part of a page, override it on a class there:
+
+```css
+.pricing {
+  --card-color-border-default: red;
+}
+```
+
+In one part of a page, use the component's own token, as above. A general token like `--color-border-default` only reaches components from `:root`, because that's where their tokens copy it.
 
 ## Fonts
 
@@ -75,7 +99,7 @@ A browser only downloads a font file when text on the page uses it, so Onest and
 
 Set `data-color-scheme="light"` or `"dark"` on `<html>` (or any element). Without it, colors follow the system setting.
 
-Every color token uses `light-dark()`, so it follows the CSS `color-scheme` of the element that uses it. That's how part of a page can be in the other mode, components included.
+Tokens named for their role, like `--color-background-default` and `--card-color-border-default`, change with the mode. They use `light-dark()`, so they follow the CSS `color-scheme` of the element that uses them. That's how part of a page can be in the other mode, components included. The steps of a scale, like `--color-neutral-96`, are the same in both modes.
 
 Alongside the mode, `colors.css` sets `--kata-color-scheme` to it and `--kata-color-scheme-inverse` to its opposite. Card's `inverse` uses them to switch to the opposite mode. They aren't tokens, so don't override them.
 

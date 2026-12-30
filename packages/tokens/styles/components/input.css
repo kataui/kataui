@@ -10,7 +10,7 @@
     --input-color-border-hover: var(--color-foreground-default);
 */
 
-:root {
+:where(:root) {
   --input-color-background: light-dark(
     color-mix(in oklch, var(--color-foreground-strong) 8%, transparent),
     color-mix(in oklch, var(--color-neutral-alternate-20) 60%, transparent)

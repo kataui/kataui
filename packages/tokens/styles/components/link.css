@@ -10,7 +10,7 @@
     --link-color-foreground-default: var(--color-foreground-strong);
 */
 
-:root {
+:where(:root) {
   --link-color-foreground-default: currentColor;
   /* Hover reduces OKLCH lightness by 0.08. For the default text colors,
      the closest Figma steps are color.neutral-alternate.28 in light mode

@@ -49,7 +49,8 @@ Press Ctrl+C in the terminal to stop the server.
 
 ## Design tokens
 
-Kata UI defines its tokens as CSS variables on `:root`. Shared colors live in
+Kata UI defines its tokens as CSS variables on `:where(:root)`. That's weaker than `:root`, so
+an app's own values win, even when its CSS loads first. Shared colors live in
 [colors.css](packages/tokens/styles/base/colors.css) and typography in
 [fonts.css](packages/tokens/styles/base/fonts.css).
 

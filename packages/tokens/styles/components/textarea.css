@@ -9,7 +9,7 @@
     --textarea-color-border-hover: var(--color-foreground-default);
 */
 
-:root {
+:where(:root) {
   --textarea-color-background: var(--input-color-background);
   --textarea-color-foreground: var(--input-color-foreground);
   --textarea-color-placeholder: var(--input-color-placeholder);

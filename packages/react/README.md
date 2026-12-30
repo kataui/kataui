@@ -4,6 +4,8 @@ Kata UI's React components. Each component brings its own CSS and Kata UI's toke
 
 ## Install
 
+In a React 19 project:
+
 ```bash
 npm install @kataui/react
 ```
@@ -19,6 +21,21 @@ export default function Page() {
 ```
 
 No CSS import or setup needed. The fonts come with it too: Onest for text and Martian Mono for code. To use your own, see [Fonts in @kataui/tokens](https://github.com/kataui/kataui/tree/main/packages/tokens#fonts).
+
+To change colors, for all of Kata UI or for one component, see [Changing colors in @kataui/tokens](https://github.com/kataui/kataui/tree/main/packages/tokens#changing-colors).
+
+### The rest of your page
+
+Kata UI also styles the page around its components. It removes the default margins and padding from every element, and sets the text styles of `body`, headings, `code` and `pre`.
+
+It doesn't set the page's background or text color. To use Kata UI's, add this to your CSS:
+
+```css
+body {
+  background: var(--color-background-default);
+  color: var(--color-foreground-default);
+}
+```
 
 ## Button
 
@@ -42,7 +59,7 @@ A surface that groups related content. Put anything inside: headings get Card's 
     <p>A short description of what this card is about.</p>
   </Stack>
   <Stack direction="row" gap={0.5}>
-    <Input placeholder="Placeholder" />
+    <Input aria-label="Email" placeholder="name@company.com" />
     <Button>Button</Button>
   </Stack>
 </Card>
@@ -92,7 +109,11 @@ An icon from [Tabler](https://tabler.io/icons), sized to the text around it.
 | `icon`  | an icon name, or any other icon component | required |
 | `label` | what the icon means, for screen readers   | none     |
 
-Kata UI includes 70 Tabler icons, with Tabler's names (`"arrow-right"`, `"calendar"`, `"x"`…). Your editor suggests them as you type, and the `IconName` type lists them. To use any other icon, pass its component instead:
+Kata UI includes 70 Tabler icons, with Tabler's names (`"arrow-right"`, `"calendar"`, `"x"`…). Your editor suggests them as you type, and the `IconName` type lists them. To use any other Tabler icon, install `@tabler/icons-react` in your app and pass the icon's component:
+
+```bash
+npm install @tabler/icons-react
+```
 
 ```tsx
 import { IconCompass } from "@tabler/icons-react";
@@ -109,8 +130,13 @@ The icon is `1.25em` (20px next to 16px text) and draws in the text color. Witho
 A text field.
 
 ```tsx
-<Input placeholder="name@company.com" />
+<label>
+  Email
+  <Input name="email" type="email" placeholder="name@company.com" />
+</label>
 ```
+
+Put each Input in a `<label>`, so everyone knows what to type, including people who use a screen reader. If there's no room for a visible label, use `aria-label` instead.
 
 Every `<input>` prop works (`value`, `placeholder`, `disabled`, `onChange`…). `type` defaults to `"text"`. Input is the same height as Button, so the two line up in a row.
 
@@ -142,7 +168,7 @@ Lays its children out in a column or a row, with even space between them.
 <Stack gap={1}>
   <h2>Title</h2>
   <Stack direction="row" gap={0.5}>
-    <Button>Save</Button>
+    <Button variant="solid">Save</Button>
     <Button variant="outline">Cancel</Button>
   </Stack>
 </Stack>
@@ -173,10 +199,13 @@ Every other `<div>` prop works too (`className`, `style`…).
 A multi-line text field. It looks like Input.
 
 ```tsx
-<Textarea placeholder="Write a message" />
+<label>
+  Message
+  <Textarea name="message" placeholder="Write a message" />
+</label>
 ```
 
-Every `<textarea>` prop works (`value`, `placeholder`, `disabled`, `onChange`…). `rows` defaults to `3`. The user can drag it taller.
+Like Input, it needs a label. Every `<textarea>` prop works (`value`, `placeholder`, `disabled`, `onChange`…). `rows` defaults to `3`. The user can drag it taller.
 
 ## Light and dark mode
 

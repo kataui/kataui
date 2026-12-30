@@ -14,7 +14,7 @@
 @import "@fontsource-variable/onest";
 @import "@fontsource-variable/martian-mono";
 
-:root {
+:where(:root) {
   /* Fontsource names its variable fonts "… Variable". */
   --font-family-martian-mono: "Martian Mono Variable";
   --font-family-onest: "Onest Variable";
